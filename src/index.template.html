@@ -3,517 +3,471 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SC-100 | Microsoft Cybersecurity Architect</title>
-<meta name="description" content="Course companion for SC-100, built from the official skills measured, with every reference link verified on each build.">
+<title>SC-100 | The Microsoft Cybersecurity Architect exam, objective by objective</title>
+<meta name="description" content="The 14 objectives of the Microsoft Cybersecurity Architect exam, what changed in them in 2026, where students go wrong and what to read, in English and Arabic.">
+<meta name="author" content="Ali AlEnezi">
+<link rel="canonical" href="https://siteq8.github.io/SC-100/">
+<link rel="icon" type="image/svg+xml" href="about/mark.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SC-100">
+<meta property="og:description" content="The 14 objectives of the Microsoft Cybersecurity Architect exam, what changed in 2026 and where students go wrong.">
+<meta property="og:url" content="https://siteq8.github.io/SC-100/">
+<meta property="og:image" content="https://siteq8.github.io/SC-100/about/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
+@font-face{font-family:Alexandria;font-weight:400;font-display:swap;src:url(about/fonts/alexandria-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alexandria;font-weight:600;font-display:swap;src:url(about/fonts/alexandria-arabic-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alexandria;font-weight:400;font-display:swap;src:url(about/fonts/alexandria-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Alexandria;font-weight:600;font-display:swap;src:url(about/fonts/alexandria-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
 :root{
-  --bg:#07090c; --panel:#0d1117; --panel2:#11161d; --raise:#161c25; --sunk:#05070a;
-  --rule:#1c232c; --rule-hi:#2a333e;
-  --ink:#e9edf2; --dim:#96a1ad; --faint:#5d6874;
-  --az:#3d9df6; --ok:#3ecf8e; --new:#d98a2b; --warn:#e0685c;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-  --ar:"SF Arabic","Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-  --lift:inset 0 1px 0 rgba(255,255,255,.05);
+  --paper:#f5f8fc; --band:#0b2b4d; --band-line:#2a4a6c; --band-soft:#bfd1e4; --sky:#4cc2ff;
+  --ink:#12212f; --soft:#4b5f72; --line:#d5dfe9; --edge:#9fb2c4; --tint:#e6eef6;
+  --link:#0a5a9c; --mark:#c9ebff;
+  --font:Alexandria,system-ui,sans-serif;
+  --gap:clamp(18px,4vw,40px);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);scroll-behavior:smooth}
-body{
-  background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;
-  line-height:1.6;letter-spacing:-0.005em;font-variant-numeric:tabular-nums;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 1rem/1.6 var(--font);font-variant-numeric:tabular-nums}
+[lang="ar"] body{line-height:1.8}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.28em}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+[hidden]{display:none!important}
+.w{width:min(1240px,100% - 2*var(--gap));margin-inline:auto}
+
+.band{background:var(--band);color:#fff}
+.band :focus-visible{outline-color:var(--sky)}
+.top{display:flex;align-items:center;gap:8px 24px;min-height:76px;border-bottom:1px solid var(--band-line)}
+.top img{display:block;width:42px;height:42px;border-radius:9px;outline:1px solid var(--band-line)}
+.top b{flex:1;min-width:0;font-size:1.0625rem;font-weight:600}
+.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--band-soft);font-size:.9375rem;text-decoration:none;white-space:nowrap}
+.lnk:hover{color:#fff}
+.intro{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px 72px;align-items:end;padding-block:56px 48px}
+h1{font-size:clamp(2rem,1.3rem + 2.3vw,3.125rem);font-weight:600;line-height:1.18;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+[lang="ar"] h1{letter-spacing:0;line-height:1.35}
+.nb{white-space:nowrap}
+.intro p{margin-top:16px;max-width:36em;color:var(--band-soft);font-size:1.0625rem;text-wrap:pretty}
+.facts{font-size:.9375rem}
+.facts div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding:9px 0;border-bottom:1px solid var(--band-line)}
+.facts dt{color:var(--band-soft)}
+.facts dd{font-weight:600}
+.facts p{margin-top:12px;font-size:.9375rem}
+.facts a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
+
+.exam{display:grid;gap:20px 24px;padding-bottom:44px}
+.exam a{display:grid;grid-template-rows:auto auto 1fr;gap:2px;color:#fff;text-decoration:none}
+.exam span{display:flex;gap:3px;margin-bottom:10px}
+.wt i,.exam small i{font-style:normal}
+.exam span i{flex:1;height:10px;background:#31557b}
+.exam span i.on{background:var(--sky)}
+.exam b{font-size:.9375rem;font-weight:600;line-height:1.5}
+[lang="ar"] .exam b{line-height:1.7}
+.exam small{color:var(--band-soft);font-size:.9375rem}
+.exam a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+
+.tools{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--edge)}
+.tools .w{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;padding-block:14px}
+.find{display:flex;align-items:center;gap:10px;flex:1 1 260px;max-width:400px;height:48px;padding-inline:14px;border:1px solid var(--edge);border-radius:6px;background:#fff}
+.find:focus-within{border-color:var(--link);outline:1px solid var(--link)}
+.find svg{flex:none;color:var(--soft)}
+.find input{flex:1;min-width:0;height:100%;border:0;background:none}
+.find input:focus{outline:none}
+.find input::placeholder{color:var(--soft);opacity:1}
+.views{display:flex;flex-wrap:wrap;gap:0 24px}
+.views button{min-height:48px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);font-size:.9375rem;white-space:nowrap}
+.views button:hover{color:var(--ink)}
+.views button[aria-pressed="true"]{border-color:var(--link);color:var(--ink);font-weight:600}
+.done{display:flex;gap:14px;align-items:center;min-height:44px;margin-inline-start:auto;color:var(--soft);font-size:.9375rem;white-space:nowrap}
+.done button{min-height:44px;padding:0;border:0;background:none;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+
+.note{max-width:62em;padding-top:32px;color:var(--soft)}
+.note b{color:var(--ink);font-weight:600}
+main{padding-bottom:80px}
+.dom{display:grid;grid-template-columns:minmax(0,17.500rem) minmax(0,1fr);gap:20px 64px;align-items:start;padding-top:56px;scroll-margin-top:40px}
+.dom>div:first-child{position:sticky;top:104px}
+.dom h2{font-size:1.375rem;font-weight:600;line-height:1.4;text-wrap:balance}
+[lang="ar"] .dom h2{line-height:1.6}
+.dom .wt{margin-top:6px;color:var(--link);font-weight:600}
+.dom .say{margin-top:12px;color:var(--soft);font-size:.9375rem}
+
+.topic{border-bottom:1px solid var(--line);scroll-margin-top:96px}
+.topic:first-child{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start}
+.tick{display:grid;place-items:center start;height:60px;cursor:pointer}
+.tick input{width:22px;height:22px;margin:0;accent-color:var(--link);cursor:pointer}
+.row h3{font-size:1.0625rem;font-weight:600;line-height:1.5}
+[lang="ar"] .row h3{line-height:1.7}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 9.500rem 10.500rem 20px;gap:4px 20px;align-items:baseline;width:100%;min-height:60px;padding:16px 0;border:0;background:none;text-align:start;font-weight:600}
+.head:hover>span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.head small{font-size:.875rem;font-weight:400;color:var(--soft)}
+.head small.new{color:var(--link);font-weight:600}
+.head svg{align-self:start;margin-top:3px;color:var(--soft);transition:transform .16s ease-out}
+.head[aria-expanded="true"] svg{transform:rotate(180deg)}
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;padding:6px 0 36px 44px}
+[dir="rtl"] .open{padding:6px 44px 36px 0}
+h4{margin-bottom:8px;font-size:.9375rem;font-weight:600;color:var(--link)}
+.open>div>*+h4{margin-top:26px}
+.pts li{position:relative;padding-block:5px;padding-inline-start:18px}
+.pts li::before{content:"";position:absolute;inset-inline-start:0;top:1.050em;width:8px;height:2px;background:var(--edge)}
+.ch+.ch{margin-top:12px}
+.ch b{font-weight:600}
+.ch p{color:var(--soft);font-size:.9375rem}
+.reads li{border-bottom:1px solid var(--line)}
+.reads li:last-child{border-bottom:0}
+.reads a{display:flex;align-items:center;min-height:44px;padding-block:6px;width:fit-content}
+mark{background:var(--mark);color:inherit}
+
+.diff{padding:18px 0 20px;border-bottom:1px solid var(--line)}
+.diff:first-child{border-top:1px solid var(--line)}
+.diff h3{font-size:1.0625rem;font-weight:600}
+.diff p{max-width:44em;margin-top:4px}
+.diff p+p{margin-top:8px;font-size:.9375rem;color:var(--soft)}
+.diff a{display:inline-block;padding-block:8px}
+
+.past{display:grid;grid-template-columns:minmax(0,17.500rem) minmax(0,1fr);gap:8px 64px;padding-block:40px 0}
+.past h2{font-size:1.375rem;font-weight:600;line-height:1.4}
+.past p{color:var(--soft);max-width:44em}
+.past p+p{margin-top:8px}
+.past p b{color:var(--ink);font-weight:600}
+.past button{min-height:44px;padding:0;border:0;background:none;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.slot{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:4px 24px;padding:18px 0 20px;border-bottom:1px solid var(--line)}
+.slot:first-child{border-top:1px solid var(--line)}
+.slot time{color:var(--soft);line-height:1.7;white-space:nowrap}
+.slot h3{font-size:1.0625rem;font-weight:600;line-height:1.6}
+.slot p{max-width:44em;margin-top:4px;color:var(--soft)}
+.none{padding:56px 0;color:var(--soft)}
+
+.foot{background:var(--tint);border-top:1px solid var(--line);font-size:.9375rem;color:var(--soft)}
+.foot .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 72px;align-items:start;padding-block:36px 44px}
+.foot p{max-width:46em}
+.foot nav{display:grid;justify-items:start}
+.foot nav a{display:inline-flex;align-items:center;min-height:36px}
+
+@media(min-width:861px){.exam{grid-template-columns:var(--cols)}}
+@media(max-width:1080px){
+  .intro{grid-template-columns:minmax(0,1fr);padding-block:40px 36px}
+  .dom,.past{grid-template-columns:minmax(0,1fr);gap:20px}
+  .dom>div:first-child{position:static}
+  .past{gap:8px}
+  .tools{position:static}
 }
-html[dir="rtl"] body{font-family:var(--ar);line-height:1.85;letter-spacing:normal}
-a{color:inherit}button{font-family:inherit}
-.w{max-width:1060px;margin:0 auto;padding:0 20px}
-
-/* Masthead */
-.top{border-bottom:1px solid var(--rule);background:rgba(7,9,12,.94);
-     backdrop-filter:blur(10px);position:sticky;top:0;z-index:60}
-.top-in{display:flex;align-items:center;gap:12px;padding:10px 0}
-.sig{width:33px;height:33px;flex:none;border-radius:8px;display:grid;place-items:center;
-     background:linear-gradient(150deg,var(--az),#1c62ad);color:#03121f;
-     font-family:var(--mono);font-size:11.5px;font-weight:700;box-shadow:var(--lift)}
-.nm{flex:1;min-width:0}
-.nm b{display:block;font-size:14.5px;font-weight:650;line-height:1.25}
-.nm span{display:block;font-size:11px;color:var(--faint)}
-.lang{background:transparent;border:1px solid var(--rule-hi);color:var(--dim);
-      padding:5px 11px;border-radius:7px;cursor:pointer;font-size:12.5px;font-weight:600}
-.lang:hover{border-color:var(--az);color:var(--az)}
-
-/* Compact header: one line, then the provenance strip. */
-.head{padding:20px 0 14px}
-.head h1{font-size:19px;font-weight:650;letter-spacing:-0.02em;line-height:1.3}
-html[dir="rtl"] .head h1{letter-spacing:normal;line-height:1.5}
-.strip{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;align-items:center}
-.chip{font-size:11.5px;font-family:var(--mono);color:var(--dim);background:var(--panel2);
-      border:1px solid var(--rule);border-radius:6px;padding:3px 9px;white-space:nowrap;
-      display:inline-flex;align-items:baseline;gap:6px}
-html[dir="rtl"] .chip{font-family:var(--ar);font-size:12.5px}
-.chip b{color:var(--ink);font-weight:650}
-.chip.live{color:var(--ok);border-color:#15402f;background:#06211700}
-.chip a{color:var(--az);text-decoration:none}
-.chip a:hover{text-decoration:underline}
-.alert{margin-top:10px;background:#241a0a;border:1px solid #5c4415;border-radius:9px;
-       padding:10px 12px;font-size:12.8px;color:#e3b96a;line-height:1.55}
-html[dir="rtl"] .alert{font-size:13.5px;line-height:1.78}
-.alert b{color:var(--new)}
-
-/* Sticky control bar: search, view, progress. */
-.bar{position:sticky;top:54px;z-index:50;background:var(--bg);
-     border-bottom:1px solid var(--rule);padding:10px 0}
-.q{width:100%;background:var(--panel2);border:1px solid var(--rule-hi);color:var(--ink);
-   padding:9px 13px;border-radius:9px;font-size:14px;font-family:inherit}
-.q:focus{outline:none;border-color:var(--az)}
-.q::placeholder{color:var(--faint)}
-.row2{display:flex;gap:8px;margin-top:8px;align-items:center}
-.views{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
-.vb{background:transparent;border:1px solid var(--rule);color:var(--dim);padding:5px 11px;
-    border-radius:7px;cursor:pointer;font-size:12.5px;white-space:nowrap;
-    display:inline-flex;align-items:baseline;gap:6px}
-.vb:hover{color:var(--ink);border-color:var(--rule-hi)}
-.vb.on{background:var(--az);border-color:var(--az);color:#03121f;font-weight:650}
-.vb u{text-decoration:none;font-family:var(--mono);font-size:10.5px;opacity:.7}
-.prog{margin-inline-start:auto;flex:none;display:flex;align-items:center;gap:8px;font-size:11.5px;
-      color:var(--faint);font-family:var(--mono);white-space:nowrap}
-html[dir="rtl"] .prog{font-family:var(--ar);font-size:12.5px}
-.ptrack{width:76px;height:5px;background:var(--raise);border-radius:99px;overflow:hidden}
-.pfill{height:100%;background:var(--ok);border-radius:99px;transition:width .25s}
-.reset{background:none;border:0;padding:0;font:inherit;font-size:11.5px;color:var(--faint);
-       cursor:pointer;text-decoration:underline}
-html[dir="rtl"] .reset{font-size:12.5px}
-.reset:hover{color:var(--warn)}
-.reset:focus-visible{outline:2px solid var(--az);outline-offset:2px}
-
-/* Start here. A student arrives cold and the objectives mean nothing until they
-   know what to do with them, so the path is stated once and then dismissed. */
-.intro{margin-top:18px;background:var(--panel2);border:1px solid var(--rule-hi);
-       border-radius:11px;padding:13px 15px}
-.intro-h{display:flex;align-items:center;gap:10px}
-.intro-h b{font-size:13px;font-weight:660}
-.x{margin-inline-start:auto;flex:none;background:none;border:1px solid var(--rule);
-   color:var(--faint);border-radius:6px;cursor:pointer;font:inherit;font-size:11.5px;padding:3px 9px}
-html[dir="rtl"] .x{font-size:12.5px}
-.x:hover{color:var(--ink);border-color:var(--rule-hi)}
-.x:focus-visible{outline:2px solid var(--az);outline-offset:2px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:11px}
-.step{display:flex;gap:9px;align-items:flex-start}
-.step s{text-decoration:none;flex:none;width:19px;height:19px;border-radius:99px;
-        background:var(--raise);color:var(--az);font-family:var(--mono);font-size:10.5px;
-        display:grid;place-items:center;font-weight:650}
-html[dir="rtl"] .step s{font-family:var(--ar);font-size:11.5px}
-.step span{font-size:12.4px;color:var(--dim);line-height:1.5}
-html[dir="rtl"] .step span{font-size:13.2px;line-height:1.72}
-.step button{background:none;border:0;padding:0;font:inherit;font-size:12.4px;color:var(--az);
-             cursor:pointer;text-align:start;text-decoration:underline}
-html[dir="rtl"] .step button{font-size:13.2px}
-.step button:focus-visible{outline:2px solid var(--az);outline-offset:2px}
-
-/* Cohorts. The course has a shape, and separately it has rooms it was taught to. */
-.coh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
-.coh-l{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
-       font-weight:650}
-html[dir="rtl"] .coh-l{letter-spacing:normal;text-transform:none;font-size:12px}
-.coh-i{display:inline-flex;align-items:baseline;gap:8px;background:var(--panel2);flex-wrap:wrap;
-       max-width:100%;border:1px solid var(--rule-hi);border-radius:8px;padding:5px 11px;
-       font-size:12.3px}
-html[dir="rtl"] .coh-i{font-size:13px}
-.coh-i s{text-decoration:none;font-family:var(--mono);font-size:10.5px;color:var(--faint)}
-.rev{background:none;border:0;padding:0;font:inherit;font-size:10.5px;color:var(--new);
-     cursor:pointer;text-decoration:underline;text-align:start}
-html[dir="rtl"] .rev{font-size:11.5px}
-.rev:hover{color:#f0c878}
-.rev:focus-visible{outline:2px solid var(--az);outline-offset:2px}
-.shape{color:var(--faint);font-size:12.5px;margin-top:10px}
-html[dir="rtl"] .shape{font-size:13.2px;line-height:1.75}
-
-/* Domain */
-.dom{margin-top:22px}
-.dom-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:8px;
-       border-bottom:1px solid var(--rule-hi)}
-.dom-h b{font-size:16px;font-weight:660}
-.wt{font-family:var(--mono);font-size:11.5px;color:var(--az);border:1px solid #1c4a75;
-    background:#08202f;padding:2px 9px;border-radius:99px;margin-inline-start:auto}
-.dom>p{color:var(--dim);font-size:13.3px;margin-top:9px;max-width:76ch}
-html[dir="rtl"] .dom>p{line-height:1.8;font-size:14px}
-
-/* Topic, collapsible */
-.topic{background:linear-gradient(168deg,var(--panel2),var(--panel));border:1px solid var(--rule);
-       border-radius:11px;margin-top:9px;box-shadow:var(--lift);overflow:hidden}
-.topic.done{opacity:.62}
-.t-h{display:flex;align-items:flex-start;gap:11px;padding:12px 14px}
-.t-h:hover{background:var(--raise)}
-.t-open{flex:1;min-width:0;display:flex;align-items:flex-start;gap:11px;background:none;
-        border:0;padding:0;text-align:start;color:inherit;cursor:pointer;font:inherit}
-.tick{width:22px;height:22px;flex:none;border-radius:5px;border:1px solid var(--rule-hi);
-      background:var(--sunk);display:grid;place-items:center;margin-top:0;cursor:pointer;padding:0}
-.tick:hover{border-color:var(--ok)}
-.tick:focus-visible,.t-open:focus-visible{outline:2px solid var(--az);outline-offset:2px}
-.tick.on{background:var(--ok);border-color:var(--ok)}
-.tick svg{width:12px;height:12px;display:none}
-.tick.on svg{display:block}
-.t-m{flex:1;min-width:0}
-.t-m b{display:block;font-size:14.2px;font-weight:645;line-height:1.4}
-.t-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;align-items:center}
-.tag{font-size:10.5px;font-family:var(--mono);padding:2px 7px;border-radius:5px;
-     border:1px solid var(--rule-hi);color:var(--faint);white-space:nowrap}
-html[dir="rtl"] .tag{font-family:var(--ar);font-size:11.5px}
-.tag.day{color:var(--az);border-color:#1c4a75}
-.tag.chg{color:var(--new);border-color:#5c4415;background:#211809}
-.caret{flex:none;color:var(--faint);font-family:var(--mono);font-size:13px;margin-top:2px;
-       transition:transform .18s}
-.topic.open .caret{transform:rotate(90deg)}
-html[dir="rtl"] .topic.open .caret{transform:rotate(-90deg)}
-.t-b{display:none;padding:0 14px 14px;border-top:1px solid var(--rule)}
-.topic.open .t-b{display:block}
-.lbl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
-     margin:13px 0 5px;font-weight:650}
-html[dir="rtl"] .lbl{letter-spacing:normal;text-transform:none;font-size:12px}
-.t-b ul{list-style:none}
-.t-b li{position:relative;padding-inline-start:15px;color:var(--dim);font-size:13.1px;
-        line-height:1.55;margin-bottom:4px}
-.t-b li::before{content:"";position:absolute;inset-inline-start:3px;top:9px;width:4px;height:4px;
-                border-radius:99px;background:var(--rule-hi)}
-.chg-box{background:#1d1607;border:1px solid #4c3912;border-radius:8px;padding:10px 12px;
-         margin-top:9px}
-.chg-box b{display:block;font-size:12.6px;color:var(--new);font-weight:650}
-.chg-box p{color:#cfa75f;font-size:12.6px;line-height:1.55;margin-top:3px}
-html[dir="rtl"] .chg-box p{line-height:1.78;font-size:13.3px}
-.chg-box div+div{margin-top:8px;padding-top:8px;border-top:1px solid #3a2c0e}
-.trap{margin-top:11px;background:#241312;border:1px solid #5c2320;border-radius:8px;
-      padding:10px 12px;font-size:12.7px;color:#e5948a;line-height:1.55}
-html[dir="rtl"] .trap{font-size:13.4px;line-height:1.78}
-.trap i{font-style:normal;font-weight:670;color:var(--warn)}
-.links{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
-.links a{font-family:var(--mono);font-size:10.5px;color:var(--az);text-decoration:none;
-         border:1px solid #1c4a75;padding:2px 8px;border-radius:5px;overflow-wrap:anywhere}
-.links a:hover{background:#08202f}
-
-/* Agenda */
-.day{background:linear-gradient(168deg,var(--panel2),var(--panel));border:1px solid var(--rule);
-     border-radius:11px;padding:14px 15px;margin-top:10px;box-shadow:var(--lift)}
-.day-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:9px;
-       border-bottom:1px solid var(--rule)}
-.day-h b{font-size:15px;font-weight:655}
-.day-h s{text-decoration:none;font-family:var(--mono);font-size:11px;color:var(--faint);
-         margin-inline-start:auto}
-.slot{display:grid;grid-template-columns:98px 1fr;gap:13px;padding:10px 0;
-      border-bottom:1px solid var(--rule)}
-.slot:last-child{border-bottom:0}
-.slot i{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--az);padding-top:2px}
-.slot b{display:block;font-size:13.8px;font-weight:640}
-.slot p{color:var(--dim);font-size:12.8px;line-height:1.53;margin-top:3px}
-html[dir="rtl"] .slot p{line-height:1.76;font-size:13.5px}
-.slot em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--faint);
-         margin-inline-start:7px}
-
-.none{color:var(--faint);padding:30px 0;font-size:14px;text-align:center}
-mark{background:rgba(61,157,246,.25);color:#9fd0fb;border-radius:2px;padding:0 1px}
-footer{border-top:1px solid var(--rule);margin-top:32px;padding:18px 0 38px;
-       color:var(--faint);font-size:12.5px}
-.fi{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.fi a{color:var(--dim);text-decoration:none}
-.fi a:hover{color:var(--az)}
-
-@media(max-width:980px){
-  .steps{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){
+  .exam a{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;gap:0 16px}
+  .exam span{grid-column:1/-1;margin-bottom:8px}
+  .exam small{order:1}
+  .exam small i{display:none}
+  .head{grid-template-columns:minmax(0,1fr) 20px;gap:4px 16px}
+  .head svg{grid-column:2;grid-row:1}
+  .head small{grid-column:1}
+  .open{grid-template-columns:minmax(0,1fr);padding-inline:0!important}
+  .slot{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:680px){
-  .steps{grid-template-columns:1fr;gap:9px}
-  .w{padding:0 14px}
-  .head{padding:16px 0 12px}
-  .head h1{font-size:17px}
-  .bar{top:52px}
-  .row2{flex-wrap:wrap;gap:7px}
-  .views{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px 6px;
-         scrollbar-width:none}
-  .views::-webkit-scrollbar{display:none}
-  .vb{flex:none}
-  .prog{margin-inline-start:0;flex:1 1 100%;justify-content:flex-start}
-  .ptrack{flex:1;max-width:none}
-  .slot{grid-template-columns:1fr;gap:3px}
-  .wt{margin-inline-start:0}
+@media(max-width:560px){
+  .top{gap:8px 16px;min-height:68px}
+  .find{flex-basis:100%;max-width:none}
+  .views{width:100%;justify-content:space-between;gap:0 12px}
+  .done{margin-inline-start:0}
+  .foot .w{grid-template-columns:minmax(0,1fr)}
 }
+@media print{
+  .tools,.lnk,.exam,.tick,.head svg{display:none}
+  .band{background:none;color:#000}
+  .band *{color:#000!important}
+  .open[hidden]{display:grid!important}
+  .dom>div:first-child{position:static}
+}
+@media(prefers-reduced-motion:reduce){.head svg{transition:none}}
 </style>
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
-
-<header class="top"><div class="w"><div class="top-in">
-  <div class="sig">SC</div>
-  <div class="nm"><b id="nm"></b><span id="tg"></span></div>
-  <button class="lang" id="lang" onclick="toggle()"></button>
-</div></div></header>
-
-<div class="w">
-  <div class="head">
-    <h1 id="h1"></h1>
-    <div class="strip" id="strip"></div>
-    <div id="alert"></div>
+<header class="band"><div class="w">
+  <div class="top">
+    <img src="about/mark.svg" width="42" height="42" alt="">
+    <b>SC-100</b>
+    <a class="lnk sq-l" href="about/"><span data-l="ar" lang="ar">عن الموقع</span><span data-l="en" lang="en">About</span></a>
+    <button type="button" class="lnk sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+    <button type="button" class="lnk" id="lang" lang="ar">العربية</button>
   </div>
-</div>
+  <div class="intro">
+    <div>
+      <h1 data-t="h1">What the <span class="nb">SC-100</span> exam asks</h1>
+      <p data-t="lede">The 14 objectives of the Microsoft Cybersecurity Architect exam, what changed in them in 2026, where students go wrong and what to read next.</p>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+  <nav class="exam" id="exam"></nav>
+</div></header>
 
-<div class="bar"><div class="w">
-  <input class="q" id="q" oninput="render()" autocomplete="off" spellcheck="false">
-  <div class="row2"><div class="views" id="views"></div><span class="prog" id="prog"></span></div>
+<div class="tools"><div class="w">
+  <label class="find" for="q">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.500L21 21"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false">
+  </label>
+  <div class="views" id="views"></div>
+  <div class="done" id="done"></div>
 </div></div>
 
-<div class="w"><div id="intro"></div><div id="out"></div></div>
+<main><div class="w">
+  <p class="note" id="note"></p>
+  <div id="out"></div>
+  <noscript><p class="none">This page needs JavaScript. The same objectives are in data/objectives.py in the repository.</p></noscript>
+</div></main>
 
-<footer><div class="w"><div class="fi">
-  <span id="f1"></span>
-  <span><a href="https://github.com/SiteQ8/SC-100" id="f2"></a></span>
-</div></div></footer>
+<footer class="foot"><div class="w">
+  <p id="say"></p>
+  <nav>
+    <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الموقع</span><span data-l="en" lang="en">About</span></a>
+    <a id="guide" rel="noopener"></a>
+    <a id="src" href="https://github.com/SiteQ8/SC-100"></a>
+  </nav>
+</div></footer>
 
 <script>
 const C = /*__COURSE__*/null;
 
 const T = {
- en:{nm:"SC-100",tg:"Microsoft Cybersecurity Architect",btn:"العربية",
-  h1:"Every objective on the current exam, what changed, and where students trip.",
-  q:"Search objectives, teaching points, traps",
-  vAll:"All objectives",vChg:"Only what changed",vAgenda:"Agenda",
-  asOf:"Blueprint",checked:"checked",pass:"Pass mark",guide:"Official study guide",
-  verified:"links verified",
-  zt:"Several widely read study sites still describe a domain called Design a Zero Trust strategy and architecture at 30 to 35 percent. That domain no longer exists. Zero Trust is now taught inside the first domain as a lens.",
-  start:"Start here",hide:"Hide",
-  s1:"Scan all 14 objectives of the current exam",
-  s2:"Open one for its teaching points, the trap, and the reading",
-  s3:"Tick each objective off as you cover it, kept on this device",
-  s4:"Attended an earlier session?",s4b:"Start with what changed",
-  cohorts:"Sessions taught",revised:"blueprint revised after this, see what changed",
-  shape:"Four teaching days, weighted by the exam, and your own dates are above.",
-  teach:"What to teach",trap:"Where students go wrong",read:"Reading",changed:"Changed in 2026",
-  mark:"Mark as covered",reset:"reset",
-  day:"Day",sess:"session",progress:"covered",
-  none:"Nothing matches that search.",
-  f1:"Reference links verified on every build.",f2:"github.com/SiteQ8/SC-100"},
- ar:{nm:"إس سي ١٠٠",tg:"مهندس الأمن السيبراني من مايكروسوفت",btn:"English",
-  h1:"كل أهداف الاختبار الحالي، وما تغيّر فيها، ومواضع خطأ الطلبة.",
-  q:"ابحث في الأهداف ونقاط التدريس والأخطاء",
-  vAll:"كل الأهداف",vChg:"ما تغيّر فقط",vAgenda:"الجدول",
-  asOf:"المخطط",checked:"فُحص",pass:"درجة النجاح",guide:"دليل الدراسة الرسمي",
-  verified:"رابطا متحققا",
-  zt:"ما زالت مواقع دراسة واسعة الانتشار تصف مجالا باسم تصميم استراتيجية الثقة الصفرية بوزن ثلاثين إلى خمسة وثلاثين بالمئة، وذلك المجال لم يعد موجودا، وتُدرَّس الثقة الصفرية الآن داخل المجال الأول عدسةً.",
-  start:"ابدأ من هنا",hide:"إخفاء",
-  s1:"امسح أهداف الاختبار الحالي الأربعة عشر",
-  s2:"افتح هدفا لترى نقاط تدريسه وموضع الخطأ والقراءة",
-  s3:"علّم كل هدف غطّيته، ويبقى ذلك على هذا الجهاز",
-  s4:"حضرت جلسة أقدم؟",s4b:"ابدأ بما تغيّر فقط",
-  cohorts:"الجلسات المُدرَّسة",revised:"نُقِّح المخطط بعدها، فانظر ما تغيّر",
-  shape:"أربعة أيام تدريس موزونة بأوزان الاختبار، وتواريخ جلستك أعلاه.",
-  teach:"ما يُدرَّس",trap:"موضع خطأ الطلبة",read:"القراءة",changed:"تغيّر في ٢٠٢٦",
-  mark:"علّمه مغطى",reset:"تصفير",
-  day:"اليوم",sess:"الجلسة",progress:"مغطّى",
-  none:"لا شيء يطابق البحث.",
-  f1:"تُتحقق الروابط المرجعية في كل بناء.",f2:"github.com/SiteQ8/SC-100"}
-};
+en:{
+  title:"SC-100 | The Microsoft Cybersecurity Architect exam, objective by objective",
+  h1:'What the <span class="nb">SC-100</span> exam asks',
+  lede:"The 14 objectives of the Microsoft Cybersecurity Architect exam, what changed in them in 2026, where students go wrong and what to read next.",
+  asOf:"Skills measured as of", checked:"Compared with the study guide", pass:"Pass mark", guide:"The official study guide",
+  exam:"The four domains and their weight",
+  weight:(a,b)=>a+" to "+b+"%<i> of the exam</i>",
+  note:"If your material has a domain called <b>Design a Zero Trust strategy and architecture</b> worth 30 to 35%, it is older than this exam. That domain is gone, and Zero Trust is now part of the first one.",
+  find:"Search the objectives", hint:"Ransomware, Purview, PIM",
+  all:"All objectives", changed:"What changed", agenda:"Agenda",
+  changedNote:n=>n+" subjects entered the exam or grew in its two revisions of 2026, in July and in October. Start here if your material is older than that.",
+  of:(n,m)=>n+" of "+m+" covered", clear:"Clear", tick:"Covered: ",
+  when:(d,s)=>"Day "+d+", session "+s,
+  news:n=>n===1?"1 change in 2026":n+" changes in 2026",
+  teach:"What it covers", trap:"Where students go wrong", read:"Reading", since26:"What changed in 2026",
+  under:x=>"Under "+x,
+  past:"Courses given",
+  cohort:(m,a,b)=>"<b>"+m+"</b>, from "+a+" to "+b+".",
+  since:"The study guide was revised after this one. If you were there, start with", sinceBtn:"what changed",
+  shape:"The four days are shared out by the weight of each domain. There are breaks at 10:30 and 14:45, and lunch is from 12:15 to 13:15.",
+  day:"Day", time:(a,b)=>a+" to "+b,
+  none:"Nothing matches. Try a shorter word.",
+  say:d=>"The exam and its objectives belong to Microsoft. The wording here is for teaching, so read the official study guide as well. The reading links were last checked on "+d+".",
+  src:"The source on GitHub",
+  other:"العربية"
+},
+ar:{
+  title:"SC-100 | أهداف اختبار مهندس الأمن السيبراني من مايكروسوفت",
+  h1:'ما الذي يسأل عنه اختبار <span class="nb">SC-100</span>',
+  lede:"الأهداف الأربعة عشر في اختبار مهندس الأمن السيبراني من مايكروسوفت، وما تغير فيها عام 2026، وأين يخطئ الطلاب فيها، وما الذي تقرؤه بعدها.",
+  asOf:"تاريخ المهارات المقيسة", checked:"آخر مقارنة بدليل الدراسة", pass:"درجة النجاح", guide:"دليل الدراسة الرسمي",
+  exam:"المحاور الأربعة وأوزانها",
+  weight:(a,b)=>"من "+a+" إلى "+b+"%<i> من الاختبار</i>",
+  note:"إذا وجدت في مادتك محورا باسم <b dir=\"ltr\">Design a Zero Trust strategy and architecture</b> ووزنه بين 30 و35% فهي أقدم من هذا الاختبار، لأن هذا المحور ألغي وصار انعدام الثقة جزءا من المحور الأول، أما نقاط كل هدف فتبقى بالإنجليزية لأنها لغة الاختبار وأسماء المنتجات فيه.",
+  find:"ابحث في الأهداف", hint:"الفدية، Purview، PIM",
+  all:"كل الأهداف", changed:"ما تغير", agenda:"جدول الأيام",
+  changedNote:n=>n+" موضوعا دخلت الاختبار أو اتسعت في تنقيحي يوليو وأكتوبر من عام 2026، فابدأ بها إن كانت مادتك أقدم من ذلك.",
+  of:(n,m)=>"درست "+n+" من "+m, clear:"امسح العلامات", tick:"درسته: ",
+  when:(d,s)=>"اليوم "+d+"، الجلسة "+s,
+  news:n=>n===1?"تغيير واحد في 2026":n===2?"تغييران في 2026":n+" تغييرات في 2026",
+  teach:"ما يشمله", trap:"أين يخطئ الطلاب", read:"للقراءة", since26:"ما تغير في 2026",
+  under:x=>"ضمن "+x,
+  past:"الدورات السابقة",
+  cohort:(m,a,b)=>"<b>"+m+"</b>، من "+a+" إلى "+b+".",
+  since:"تغير دليل الدراسة بعد هذه الدورة، فإن كنت من حضورها فابدأ من", sinceBtn:"ما تغير",
+  shape:"الأيام الأربعة موزعة بحسب وزن كل محور، وفي كل يوم استراحتان عند 10:30 و14:45 والغداء من 12:15 إلى 13:15.",
+  day:"اليوم", time:(a,b)=>"من "+a+" إلى "+b,
+  none:"لا توجد نتيجة، فجرب كلمة أقصر.",
+  say:d=>"الاختبار وأهدافه لمايكروسوفت، والصياغة هنا للتدريس، فاقرأ معها دليل الدراسة الرسمي، وكان آخر فحص لروابط القراءة في "+d+".",
+  src:"الشيفرة في GitHub",
+  other:"English"
+}};
 
-let lang="en", view="all", open={}, done={}, hid=false;
-const t=()=>T[lang], L=()=>lang==="ar";
-const el=i=>document.getElementById(i);
+const MONTHS={
+  en:["January","February","March","April","May","June","July","August","September","October","November","December"],
+  ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]};
+const TOPICS=C.domains.flatMap(d=>d.topics);
+const byId=id=>TOPICS.find(t=>t.id===id);
+const $=id=>document.getElementById(id);
 const esc=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const num=n=>n.toLocaleString(L()?"ar-EG":"en");
-const TOPICS=()=>C.domains.reduce((a,d)=>a.concat(d.topics),[]);
+const CHEV='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6-6"/></svg>';
 
-/* Progress is a convenience for one reader on one device. It must never be
-   required: the page renders identically when storage is unavailable. */
-function loadDone(){
-  try{ done=JSON.parse(localStorage.getItem("sc100.done")||"{}")||{};
-       hid=localStorage.getItem("sc100.hid")==="1"; }
-  catch(e){ done={};hid=false; }
-}
-function saveDone(){
-  try{ localStorage.setItem("sc100.done",JSON.stringify(done)); }catch(e){}
-}
-function hideIntro(){
-  hid=true;
-  try{ localStorage.setItem("sc100.hid","1"); }catch(e){}
-  paintIntro();
-}
-function resetDone(){done={};saveDone();render();paintBar();}
+let lang="en", view="all", open={}, done={};
+const t=()=>T[lang];
+const say=(o,k)=>esc(lang==="ar"?o[k+"Ar"]||o[k]:o[k]);
+const date=(iso,year=true)=>{const [y,m,d]=iso.split("-").map(Number);return d+" "+MONTHS[lang][m-1]+(year?" "+y:"")};
+const weight=w=>{const [a,b]=w.replace("%","").split("-");return t().weight(a,b)};
 
-function toggle(){
-  lang=lang==="en"?"ar":"en";
-  document.documentElement.lang=lang;
-  document.documentElement.dir=L()?"rtl":"ltr";
-  paint();render();
+/* The ticks stay in this browser. The page works the same when storage is off. */
+const store={
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+};
+try{done=JSON.parse(store.get("sc100.done")||"{}")||{}}catch(e){done={}}
+
+/* The alef, yaa and taa marbuta forms count as one letter in a search. */
+const fold=s=>s.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
+const term=()=>fold($("q").value.trim().replace(/[\u064b-\u0652\u0640]/g,""));
+function hit(text,q){
+  text=text||"";
+  const i=q?fold(text).indexOf(q):-1;
+  return i<0?esc(text):esc(text.slice(0,i))+"<mark>"+esc(text.slice(i,i+q.length))+"</mark>"+esc(text.slice(i+q.length));
 }
-function setView(v){view=v;render();paintBar();}
-function toggleTopic(id){open[id]=!open[id];render();}
-function toggleDone(id,ev){
-  ev.stopPropagation();
-  done[id]=!done[id];saveDone();render();paintBar();
-}
+const pick=(o,k)=>lang==="ar"?o[k+"Ar"]||o[k]:o[k];
+const has=(q,...texts)=>!q||texts.some(x=>x&&fold(x).includes(q));
+const changeHas=(c,q)=>has(q,c.label,c.labelAr,c.why,c.whyAr);
+const topicHas=(x,q)=>has(q,x.id,x.title,x.titleAr,x.trap,x.trapAr,...x.teach,...C.resources.filter(r=>r.topic===x.id).map(r=>r.title))||x.changed.some(c=>changeHas(c,q));
 
 function paint(){
   const s=t();
-  document.title=s.nm+" | "+s.tg;
-  el("nm").textContent=s.nm;el("tg").textContent=s.tg;el("lang").textContent=s.btn;
-  el("h1").textContent=s.h1;
-  el("f1").textContent=s.f1;el("f2").textContent=s.f2;
-  el("q").placeholder=s.q;
-
-  el("strip").innerHTML=
-    '<span class="chip">'+s.asOf+' <b dir="ltr">'+C.source.skills_measured_as_of+'</b></span>'+
-    '<span class="chip live">'+s.checked+' <b dir="ltr">'+C.source.checked+'</b></span>'+
-    '<span class="chip">'+s.pass+' <b dir="ltr">'+C.source.pass_score+'</b></span>'+
-    '<span class="chip"><b dir="ltr">'+C.counts.resources+'</b> '+s.verified+'</span>'+
-    '<span class="chip"><a href="'+C.source.url+'" target="_blank" rel="noopener">'+s.guide+'</a></span>';
-
-  el("alert").innerHTML='<div class="alert"><b>&#9888;</b> '+s.zt+'</div>';
-  paintIntro();paintBar();
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.title=s.title;
+  document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=s[e.dataset.t]);
+  $("lang").textContent=s.other;
+  $("lang").lang=lang==="ar"?"en":"ar";
+  $("q").placeholder=s.hint;
+  $("q").setAttribute("aria-label",s.find);
+  $("facts").innerHTML="<dl>"+[[s.asOf,date(C.source.skills_measured_as_of)],[s.checked,date(C.source.checked)],[s.pass,C.source.pass_score]]
+    .map(f=>"<div><dt>"+f[0]+"</dt><dd>"+f[1]+"</dd></div>").join("")+"</dl><p>"+say(C.source,"prerequisite").replace(/[A-Z]{2}-\d{3}/g,'<span class="nb">$&</span>')+'</p><a href="'+C.source.url+'" rel="noopener">'+s.guide+"</a>";
+  $("exam").setAttribute("aria-label",s.exam);
+  $("say").textContent=s.say(date(C.built));
+  $("guide").textContent=s.guide;$("guide").href=C.source.url;
+  $("src").textContent=s.src;
+  marks();render();
 }
 
-/* The intro is orientation, not content. It states the path once, and a student
-   who knows the path dismisses it for good. The page is complete without it. */
-function paintIntro(){
-  const s=t();
-  if(hid){el("intro").innerHTML="";return;}
-  const chg=TOPICS().filter(x=>x.changed&&x.changed.length).length;
-  const steps=[s.s1,s.s2,s.s3];
-  el("intro").innerHTML='<div class="intro"><div class="intro-h"><b>'+s.start+'</b>'+
-    '<button class="x" type="button" onclick="hideIntro()">'+s.hide+'</button></div>'+
-    '<div class="steps">'+
-    steps.map((x,i)=>'<div class="step"><s dir="ltr">'+num(i+1)+'</s><span>'+esc(x)+
-      '</span></div>').join("")+
-    (chg?'<div class="step"><s dir="ltr">'+num(4)+'</s><span>'+esc(s.s4)+'<br>'+
-      '<button type="button" onclick="setView(\'changed\')">'+esc(s.s4b)+'</button>'+
-      '</span></div>':"")+
-    '</div></div>';
-}
-
-function paintBar(){
-  const s=t(), all=TOPICS();
-  const chg=all.filter(x=>x.changed&&x.changed.length).length;
-  const n=all.filter(x=>done[x.id]).length;
-  el("views").innerHTML=
-    [["all",s.vAll,all.length],["changed",s.vChg,chg],["agenda",s.vAgenda,null]]
-      .map(function(v){
-        return '<button class="vb'+(view===v[0]?" on":"")+'" onclick="setView(\''+v[0]+'\')">'+
-          v[1]+(v[2]!==null?'<u dir="ltr">'+v[2]+'</u>':"")+'</button>';
-      }).join("");
-  el("prog").innerHTML='<span class="ptrack"><span class="pfill" style="width:'+
-      (all.length?n/all.length*100:0)+'%"></span></span>'+
-      '<span dir="ltr">'+num(n)+"/"+num(all.length)+'</span> '+s.progress+
-      // Fourteen ticks are easy to set and tedious to unset, so there is a way back.
-      (n?' <button class="reset" type="button" onclick="resetDone()">'+s.reset+'</button>':"");
-}
-
-function hl(txt,term){
-  txt=txt||"";
-  if(!term)return esc(txt);
-  const i=txt.toLowerCase().indexOf(term);
-  if(i<0)return esc(txt);
-  return esc(txt.slice(0,i))+"<mark>"+esc(txt.slice(i,i+term.length))+"</mark>"+
-         esc(txt.slice(i+term.length));
-}
-
-function matches(tp,term){
-  if(!term)return true;
-  const hay=[tp.id,tp.title,tp.titleAr,tp.trap,tp.trapAr||""]
-    .concat(tp.teach||[])
-    .concat((tp.changed||[]).map(c=>c.label+" "+c.why+" "+(c.labelAr||"")+" "+(c.whyAr||"")))
-    .join(" ");
-  return hay.toLowerCase().indexOf(term)>-1;
+/* The width of each part is the middle of its weight, and a part fills as its objectives are ticked. */
+function marks(){
+  const s=t(), n=TOPICS.filter(x=>done[x.id]).length;
+  $("exam").style.setProperty("--cols",C.domains.map(d=>{const [a,b]=d.weight.replace("%","").split("-").map(Number);return (a+b)/2+"fr"}).join(" "));
+  $("exam").innerHTML=C.domains.map(d=>'<a href="#'+d.id+'"><span aria-hidden="true">'+
+    d.topics.map(x=>"<i"+(done[x.id]?' class="on"':"")+"></i>").join("")+
+    "</span><small>"+weight(d.weight)+"</small><b>"+say(d,"title")+"</b></a>").join("");
+  $("done").innerHTML="<span>"+s.of(n,TOPICS.length)+"</span>"+(n?'<button type="button" id="clear">'+s.clear+"</button>":"");
 }
 
 function render(){
-  const s=t(), term=el("q").value.trim().toLowerCase();
-  // Once a student is searching or filtering they are oriented, so the path steps
-  // get out of the way without being dismissed for good.
-  el("intro").style.display=(hid||term||view!=="all")?"none":"";
-  if(view==="agenda"&&!term){el("out").innerHTML=agenda();return;}
+  const s=t(), q=term();
+  $("views").innerHTML=["all","changed","agenda"].map(v=>'<button type="button" data-view="'+v+'" aria-pressed="'+(v===view)+'">'+s[v]+"</button>").join("");
+  $("note").hidden=!!q||view==="agenda";
+  $("note").innerHTML=view==="changed"?s.changedNote(C.new_in_2026.length):s.note;
+  $("out").innerHTML=(view==="agenda"?agenda():view==="changed"?changes(q):objectives(q))||'<p class="none">'+s.none+"</p>";
+}
 
-  const out=C.domains.map(function(d){
-    const rows=d.topics.filter(function(tp){
-      if(view==="changed"&&!(tp.changed&&tp.changed.length))return false;
-      return matches(tp,term);
-    });
-    if(!rows.length)return "";
-    return '<section class="dom"><div class="dom-h"><b>'+(L()?d.titleAr:d.title)+
-      '</b><span class="wt" dir="ltr">'+d.weight+'</span></div><p>'+
-      (L()?d.framingAr:d.framing)+'</p>'+rows.map(x=>topic(x,term)).join("")+'</section>';
+const side=d=>"<div><h2>"+say(d,"title")+'</h2><p class="wt">'+weight(d.weight)+'</p><p class="say">'+say(d,"framing")+"</p></div>";
+
+function objectives(q){
+  return C.domains.map(d=>{
+    const rows=d.topics.filter(x=>topicHas(x,q));
+    return rows.length?'<section class="dom" id="'+d.id+'">'+side(d)+"<div>"+rows.map(x=>topic(x,q)).join("")+"</div></section>":"";
   }).join("");
-
-  el("out").innerHTML=out||'<p class="none">'+s.none+'</p>';
 }
 
-function topic(tp,term){
-  const s=t(), L2=L();
-  // A search or the changed view opens matches, so a hit is never hidden behind a collapse.
-  const isOpen=open[tp.id]||!!term||view==="changed";
-  const tags=[];
-  (tp.taught||[]).forEach(function(x){
-    tags.push('<span class="tag day" dir="ltr">'+(L2?"":"")+s.day+" "+x.day+" &middot; "+
-      s.sess+" "+x.slot+'</span>');
-  });
-  if(tp.changed&&tp.changed.length)
-    tags.push('<span class="tag chg">'+s.changed+" ("+tp.changed.length+')</span>');
-  tags.push('<span class="tag" dir="ltr">'+tp.id+'</span>');
-
-  const body=
-    '<div class="lbl">'+s.teach+'</div><ul>'+
-      (tp.teach||[]).map(x=>'<li dir="ltr" style="text-align:start">'+hl(x,term)+'</li>').join("")+
-    '</ul>'+
-    ((tp.changed&&tp.changed.length)
-      ? '<div class="lbl">'+s.changed+'</div><div class="chg-box">'+
-        tp.changed.map(c=>'<div><b>'+hl(L2?c.labelAr:c.label,term)+'</b><p>'+
-          hl(L2?c.whyAr:c.why,term)+'</p></div>').join("")+
-        '</div>' : "")+
-    '<div class="trap"><i>'+s.trap+':</i> '+hl(L2?(tp.trapAr||tp.trap):tp.trap,term)+'</div>'+
-    linksFor(tp.id);
-
-  const title=esc(L2?tp.titleAr:tp.title);
-  return '<article class="topic'+(isOpen?" open":"")+(done[tp.id]?" done":"")+'">'+
-    '<div class="t-h">'+
-      '<button class="tick'+(done[tp.id]?" on":"")+'" type="button"'+
-        ' aria-pressed="'+(done[tp.id]?"true":"false")+'"'+
-        ' aria-label="'+s.mark+': '+title+'"'+
-        ' onclick="toggleDone(\''+tp.id+'\',event)">'+
-        '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5"'+
-        ' stroke="#03200f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'+
-        '</svg></button>'+
-      '<button class="t-open" type="button" aria-expanded="'+(isOpen?"true":"false")+'"'+
-        ' onclick="toggleTopic(\''+tp.id+'\')">'+
-        '<span class="t-m"><b>'+hl(L2?tp.titleAr:tp.title,term)+'</b>'+
-          '<span class="t-tags">'+tags.join("")+'</span></span>'+
-        '<span class="caret" aria-hidden="true">&#9656;</span></button>'+
-    '</div><div class="t-b">'+body+'</div></article>';
+function topic(x,q){
+  const s=t(), on=!!open[x.id]||!!q;
+  const reads=C.resources.filter(r=>r.topic===x.id);
+  return '<article class="topic" id="'+x.id+'"><div class="row">'+
+    '<label class="tick"><input type="checkbox" data-done="'+x.id+'"'+(done[x.id]?" checked":"")+' aria-label="'+s.tick+say(x,"title")+'"></label>'+
+    '<h3><button type="button" class="head" data-open="'+x.id+'" aria-expanded="'+on+'"><span>'+hit(pick(x,"title"),q)+"</span>"+
+      "<small>"+x.taught.map(w=>s.when(w.day,w.slot)).join("<br>")+"</small>"+
+      '<small class="new">'+(x.changed.length?s.news(x.changed.length):"")+"</small>"+CHEV+"</button></h3></div>"+
+    '<div class="open"'+(on?"":" hidden")+"><div><h4>"+s.teach+'</h4><ul class="pts" lang="en" dir="ltr">'+x.teach.map(p=>"<li>"+hit(p,q)+"</li>").join("")+"</ul></div><div>"+
+      (x.changed.length?"<h4>"+s.since26+"</h4>"+x.changed.map(c=>'<div class="ch"><b>'+hit(pick(c,"label"),q)+"</b><p>"+hit(pick(c,"why"),q)+"</p></div>").join(""):"")+
+      "<h4>"+s.trap+"</h4><p>"+hit(pick(x,"trap"),q)+"</p>"+
+      (reads.length?"<h4>"+s.read+'</h4><ul class="reads">'+reads.map(r=>'<li><a href="'+esc(r.url)+'" rel="noopener" lang="en" dir="ltr">'+hit(r.title,q)+"</a></li>").join("")+"</ul>":"")+
+    "</div></div></article>";
 }
 
-function linksFor(tid){
-  const s=t(), rs=C.resources.filter(r=>r.topic===tid);
-  if(!rs.length)return "";
-  return '<div class="lbl">'+s.read+'</div><div class="links">'+rs.map(function(r){
-    return '<a href="'+r.url+'" target="_blank" rel="noopener" dir="ltr">'+esc(r.title)+'</a>';
-  }).join("")+'</div>';
+function changes(q){
+  const s=t();
+  return C.domains.map(d=>{
+    const rows=C.new_in_2026.filter(c=>c.topic.startsWith(d.id+".")&&changeHas(c,q));
+    return rows.length?'<section class="dom">'+side(d)+"<div>"+rows.map(c=>'<div class="diff"><h3>'+hit(pick(c,"label"),q)+"</h3><p>"+hit(pick(c,"why"),q)+
+      "</p><p>"+s.under('<a href="#'+c.topic+'">'+say(byId(c.topic),"title")+"</a>")+"</p></div>").join("")+"</div></section>":"";
+  }).join("");
 }
 
 function agenda(){
-  const s=t();
-  // Dates belong to a room, not to the course, so each cohort carries its own.
-  const coh='<div class="coh"><span class="coh-l">'+s.cohorts+'</span>'+
-    C.cohorts.map(function(c){
-      return '<span class="coh-i">'+esc(L()?c.labelAr:c.label)+
-        '<s dir="ltr">'+c.from+' &rarr; '+c.to+'</s>'+
-        // A student from that room needs the changed view, so the note is the way there.
-        (c.revised?'<button class="rev" type="button" onclick="setView(\'changed\')">'+
-          s.revised+'</button>':"")+'</span>';
-    }).join("")+'</div><p class="shape">'+s.shape+'</p>';
-  return coh+C.agenda.map(function(d){
-    return '<div class="day"><div class="day-h"><b>'+s.day+' '+d.day+' &middot; '+
-      (L()?d.themeAr:d.theme)+'</b></div>'+
-      d.sessions.map(function(x){
-        const r=C.rhythm.filter(y=>y.label==="Session "+x.slot)[0];
-        return '<div class="slot"><i dir="ltr">'+(r?r.from+" - "+r.to:"")+'</i><div><b>'+
-          (L()?x.titleAr:x.title)+
-          (x.topics.length?'<em dir="ltr">'+x.topics.join(" ")+'</em>':"")+
-          '</b><p>'+(L()?x.aimAr:x.aim)+'</p></div></div>';
-      }).join("")+'</div>';
-  }).join("");
+  const s=t(), hours=n=>{const r=C.rhythm.find(y=>y.label==="Session "+n);return r?s.time(r.from,r.to):""};
+  return '<section class="past"><h2>'+s.past+"</h2><div>"+C.cohorts.map(c=>"<p>"+s.cohort(say(c,"label"),date(c.from,false),date(c.to))+"</p>"+
+      (c.revised?"<p>"+s.since+' <button type="button" data-view="changed">'+s.sinceBtn+"</button>.</p>":"")).join("")+"</div></section>"+
+    C.agenda.map((d,i)=>'<section class="dom"><div><h2>'+s.day+" "+d.day+'</h2><p class="wt">'+say(d,"theme")+"</p>"+(i?"":'<p class="say">'+s.shape+"</p>")+"</div><div>"+
+      d.sessions.map(x=>'<div class="slot"><time>'+hours(x.slot)+"</time><div><h3>"+(x.topics.length?'<a href="#'+x.topics[0]+'">'+say(x,"title")+"</a>":say(x,"title"))+"</h3><p>"+say(x,"aim")+"</p></div></div>").join("")+"</div></section>").join("");
 }
 
-loadDone();paint();render();
+function setView(v){view=v;render()}
+function flip(id,on){
+  open[id]=on;
+  const a=$(id);if(!a)return;
+  a.querySelector(".head").setAttribute("aria-expanded",on);
+  a.querySelector(".open").hidden=!on;
+}
+/* An address such as #D2.T3 opens that objective, so it can be shared in class. */
+function follow(id){
+  if(!byId(id)&&!C.domains.some(d=>d.id===id))return;
+  $("q").value="";
+  if(byId(id))open[id]=true;
+  setView("all");
+  $(id).scrollIntoView({block:"start"});
+  if(byId(id))$(id).querySelector(".head").focus({preventScroll:true});
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-view],[data-open],#clear,#lang,a[href^='#']");
+  if(!b)return;
+  if(b.dataset.view){setView(b.dataset.view);if(b.closest(".past"))scrollTo(0,$("out").offsetTop-120);return}
+  if(b.dataset.open){flip(b.dataset.open,b.getAttribute("aria-expanded")!=="true");return}
+  if(b.id==="clear"){done={};store.set("sc100.done","{}");document.querySelectorAll("[data-done]").forEach(i=>i.checked=false);marks();return}
+  if(b.id==="lang"){lang=lang==="ar"?"en":"ar";store.set("sc100.lang",lang);paint();return}
+  const id=b.getAttribute("href").slice(1);
+  if(byId(id)||C.domains.some(d=>d.id===id)){e.preventDefault();history.replaceState(null,"","#"+id);follow(id)}
+});
+document.addEventListener("change",e=>{
+  const id=e.target.dataset.done;if(!id)return;
+  if(e.target.checked)done[id]=true;else delete done[id];
+  store.set("sc100.done",JSON.stringify(done));marks();
+});
+$("q").addEventListener("input",()=>{if(view==="agenda"&&term())view="all";render()});
+addEventListener("hashchange",()=>follow(decodeURIComponent(location.hash.slice(1))));
+
+if(store.get("sc100.lang")==="ar")lang="ar";
+paint();
+if(location.hash.length>1)follow(decodeURIComponent(location.hash.slice(1)));
 </script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذا الموقع مادة دراسية مستقلة أعدها علي العنزي، ولا يمثل مايكروسوفت ولا يحوي أسئلة حقيقية من الاختبار، والأهداف فيه مكتوبة للتدريس وقد تغيرها مايكروسوفت دون إعلان، فاقرأ دليل الدراسة الرسمي قبل أن تحجز اختبارك.</span><span data-l="en" lang="en" dir="ltr">This is independent study material by Ali AlEnezi. It does not represent Microsoft and holds no real exam questions. The objectives are worded for teaching and Microsoft revises them without notice, so read the official study guide before you book the exam.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at="#exam" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الاختبار في نظرة</span><span data-l="en" lang="en" dir="ltr">The exam at a glance</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أربعة محاور عرض كل منها بقدر وزنه، ويمتلئ المحور كلما علمت على أهدافه.</span><span data-l="en" lang="en" dir="ltr">Four domains, each as wide as its weight. A domain fills up as you tick its objectives.</span></p></div>
+      <div class="sq-step" data-at=".find" hidden><h2><span data-l="ar" lang="ar" dir="rtl">البحث</span><span data-l="en" lang="en" dir="ltr">Search</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب كلمة مثل Purview أو الفدية، فتبقى الأهداف التي ترد فيها وتظهر تفاصيلها.</span><span data-l="en" lang="en" dir="ltr">Type a word such as Purview, and the objectives that mention it stay, already open.</span></p></div>
+      <div class="sq-step" data-at="#views" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ثلاث طرق للعرض</span><span data-l="en" lang="en" dir="ltr">Three views</span></h2><p><span data-l="ar" lang="ar" dir="rtl">كل الأهداف، أو ما تغير منها في 2026 وحده، أو جدول أيام الدورة الأربعة.</span><span data-l="en" lang="en" dir="ltr">All the objectives, only what changed in 2026, or the agenda of the four days.</span></p></div>
+      <div class="sq-step" data-at=".topic .tick" hidden><h2><span data-l="ar" lang="ar" dir="rtl">علم على ما درسته</span><span data-l="en" lang="en" dir="ltr">Tick what you have studied</span></h2><p><span data-l="ar" lang="ar" dir="rtl">تبقى العلامة في متصفحك وحده.</span><span data-l="en" lang="en" dir="ltr">The tick stays in your browser and goes nowhere else.</span></p></div>
+      <div class="sq-step" data-at=".topic .head" hidden><h2><span data-l="ar" lang="ar" dir="rtl">داخل الهدف</span><span data-l="en" lang="en" dir="ltr">Inside an objective</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط العنوان لترى ما يشمله الهدف وأين يخطئ الطلاب وما الذي تقرؤه.</span><span data-l="en" lang="en" dir="ltr">Press the title to see what the objective covers, where students go wrong and what to read.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="sc-100-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>
