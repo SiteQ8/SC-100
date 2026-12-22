@@ -433,7 +433,9 @@ document.addEventListener("change",e=>{
 $("q").addEventListener("input",()=>{if(view==="agenda"&&term())view="all";render()});
 addEventListener("hashchange",()=>follow(decodeURIComponent(location.hash.slice(1))));
 
-if(store.get("sc100.lang")==="ar")lang="ar";
+/* A link can ask for a language, ?lang=ar, and without one the page keeps the last choice. */
+const asked=new URLSearchParams(location.search).get("lang");
+if((T[asked]?asked:store.get("sc100.lang"))==="ar")lang="ar";
 paint();
 if(location.hash.length>1)follow(decodeURIComponent(location.hash.slice(1)));
 </script>
