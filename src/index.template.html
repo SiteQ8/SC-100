@@ -127,7 +127,7 @@ mark{background:var(--mark);color:inherit}
 .diff h3{font-size:1.0625rem;font-weight:600}
 .diff p{max-width:44em;margin-top:4px}
 .diff p+p{margin-top:8px;font-size:.9375rem;color:var(--soft)}
-.diff a{display:inline-block;padding-block:8px}
+.diff a{padding-block:8px}
 
 .past{display:grid;grid-template-columns:minmax(0,17.500rem) minmax(0,1fr);gap:8px 64px;padding-block:40px 0}
 .past h2{font-size:1.375rem;font-weight:600;line-height:1.4}
@@ -262,11 +262,11 @@ ar:{
   title:"SC-100 | أهداف اختبار مهندس الأمن السيبراني من مايكروسوفت",
   h1:'ما الذي يسأل عنه اختبار <span class="nb">SC-100</span>',
   lede:"الأهداف الأربعة عشر في اختبار مهندس الأمن السيبراني من مايكروسوفت، وما تغير فيها عام 2026، وأين يخطئ الطلاب فيها، وما الذي تقرؤه بعدها.",
-  asOf:"تاريخ المهارات المقيسة", checked:"آخر مقارنة بدليل الدراسة", due:"التنقيح القادم", past_due:"نقح بعدها في", pass:"درجة النجاح", guide:"دليل الدراسة الرسمي",
+  asOf:"المهارات المطلوبة بتاريخ", checked:"آخر مقارنة بدليل الدراسة", due:"التنقيح القادم", past_due:"نقح بعد ذلك في", pass:"درجة النجاح", guide:"دليل الدراسة الرسمي",
   exam:"المحاور الأربعة وأوزانها",
   weight:(a,b)=>"من "+a+" إلى "+b+"%<i> من الاختبار</i>",
   note:"إذا وجدت في مادتك محورا باسم <b dir=\"ltr\">Design a Zero Trust strategy and architecture</b> ووزنه بين 30 و35% فهي أقدم من هذا الاختبار، لأن هذا المحور ألغي وصار انعدام الثقة جزءا من المحور الأول، أما نقاط كل هدف فتبقى بالإنجليزية لأنها لغة الاختبار وأسماء المنتجات فيه.",
-  find:"ابحث في الأهداف", hint:"الفدية، Purview، PIM",
+  find:"ابحث في الأهداف", hint:"الفدية أو Purview أو PIM",
   all:"كل الأهداف", changed:"ما تغير", agenda:"جدول الأيام",
   changedNote:n=>n+" موضوعات دخلت الاختبار في 2026 أو تغير اسمها فيه، فابدأ بها إن كانت مادتك أقدم، أما Windows LAPS وPurview Audit ومصفوفتا Mobile وICS في ATT&amp;CK وSecurity Exposure Management وSecurity Service Edge وأمن خدمات الذكاء الاصطناعي في Azure فليست في هذه القائمة لأن الاختبار يذكرها منذ 2024.",
   of:(n,m)=>"درست "+n+" من "+m, clear:"امسح العلامات", tick:"درسته: ",
@@ -281,7 +281,7 @@ ar:{
   day:"اليوم", time:(a,b)=>"من "+a+" إلى "+b,
   none:"لا توجد نتيجة، فجرب كلمة أقصر.",
   say:d=>"الاختبار وأهدافه لمايكروسوفت، والصياغة هنا للتدريس، فاقرأ معها دليل الدراسة الرسمي، وكان آخر فحص لروابط القراءة في "+d+".",
-  src:"الشيفرة في GitHub",
+  src:"الشيفرة على GitHub",
   other:"English"
 }};
 
@@ -377,7 +377,7 @@ function topic(x,q){
     '<div class="open"'+(on?"":" hidden")+"><div><h4>"+s.teach+'</h4><ul class="pts" lang="en" dir="ltr">'+x.teach.map(p=>"<li>"+hit(p,q)+"</li>").join("")+"</ul></div><div>"+
       (x.changed.length?"<h4>"+s.since26+"</h4>"+x.changed.map(c=>'<div class="ch"><b>'+hit(pick(c,"label"),q)+"</b><p>"+hit(pick(c,"why"),q)+"</p></div>").join(""):"")+
       "<h4>"+s.trap+"</h4><p>"+hit(pick(x,"trap"),q)+"</p>"+
-      (reads.length?"<h4>"+s.read+'</h4><ul class="reads">'+reads.map(r=>'<li><a href="'+esc(r.url)+'" rel="noopener" lang="en" dir="ltr">'+hit(r.title,q)+"</a></li>").join("")+"</ul>":"")+
+      (reads.length?"<h4>"+s.read+'</h4><ul class="reads" lang="en" dir="ltr">'+reads.map(r=>'<li><a href="'+esc(r.url)+'" rel="noopener">'+hit(r.title,q)+"</a></li>").join("")+"</ul>":"")+
     "</div></div></article>";
 }
 
@@ -454,10 +454,10 @@ if(location.hash.length>1)follow(decodeURIComponent(location.hash.slice(1)));
   <div class="sq-card">
     <p class="sq-n"></p>
     <div aria-live="polite">
-      <div class="sq-step" data-at="#exam" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الاختبار في نظرة</span><span data-l="en" lang="en" dir="ltr">The exam at a glance</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أربعة محاور عرض كل منها بقدر وزنه، ويمتلئ المحور كلما علمت على أهدافه.</span><span data-l="en" lang="en" dir="ltr">Four domains, each as wide as its weight. A domain fills up as you tick its objectives.</span></p></div>
+      <div class="sq-step" data-at="#exam" hidden><h2><span data-l="ar" lang="ar" dir="rtl">نظرة على الاختبار</span><span data-l="en" lang="en" dir="ltr">The exam at a glance</span></h2><p><span data-l="ar" lang="ar" dir="rtl">المحاور الأربعة ووزن كل منها، ويمتلئ شريط المحور كلما وضعت علامة على أهدافه.</span><span data-l="en" lang="en" dir="ltr">The four domains and the weight of each. The bar of a domain fills up as you tick its objectives.</span></p></div>
       <div class="sq-step" data-at=".find" hidden><h2><span data-l="ar" lang="ar" dir="rtl">البحث</span><span data-l="en" lang="en" dir="ltr">Search</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب كلمة مثل Purview أو الفدية، فتبقى الأهداف التي ترد فيها وتظهر تفاصيلها.</span><span data-l="en" lang="en" dir="ltr">Type a word such as Purview, and the objectives that mention it stay, already open.</span></p></div>
       <div class="sq-step" data-at="#views" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ثلاث طرق للعرض</span><span data-l="en" lang="en" dir="ltr">Three views</span></h2><p><span data-l="ar" lang="ar" dir="rtl">كل الأهداف، أو ما تغير منها في 2026 وحده، أو جدول أيام الدورة الأربعة.</span><span data-l="en" lang="en" dir="ltr">All the objectives, only what changed in 2026, or the agenda of the four days.</span></p></div>
-      <div class="sq-step" data-at=".topic .tick" hidden><h2><span data-l="ar" lang="ar" dir="rtl">علم على ما درسته</span><span data-l="en" lang="en" dir="ltr">Tick what you have studied</span></h2><p><span data-l="ar" lang="ar" dir="rtl">تبقى العلامة في متصفحك وحده.</span><span data-l="en" lang="en" dir="ltr">The tick stays in your browser and goes nowhere else.</span></p></div>
+      <div class="sq-step" data-at=".topic .tick" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ضع علامة على ما درسته</span><span data-l="en" lang="en" dir="ltr">Tick what you have studied</span></h2><p><span data-l="ar" lang="ar" dir="rtl">تبقى العلامة في متصفحك وحده.</span><span data-l="en" lang="en" dir="ltr">The tick stays in your browser and goes nowhere else.</span></p></div>
       <div class="sq-step" data-at=".topic .head" hidden><h2><span data-l="ar" lang="ar" dir="rtl">داخل الهدف</span><span data-l="en" lang="en" dir="ltr">Inside an objective</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اضغط العنوان لترى ما يشمله الهدف وأين يخطئ الطلاب وما الذي تقرؤه.</span><span data-l="en" lang="en" dir="ltr">Press the title to see what the objective covers, where students go wrong and what to read.</span></p></div>
     </div>
     <div class="sq-go">

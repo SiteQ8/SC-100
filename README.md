@@ -30,7 +30,7 @@ Older material describes a domain called Design a Zero Trust strategy and archit
 
 Five subjects entered the exam in 2026: agent identity in Entra Agent ID, secure AI adoption, AI solutions that follow the cloud security benchmark, the data that AI workloads use, and the Zero Trust adoption framework, which took the place of the Rapid Modernization Plan. The October revision left the domains and weights as they were and changed two names: Copilot for Microsoft 365 became Microsoft 365 Copilot, and SOAR is spelled out as security orchestration, automation and response.
 
-The Expert credential needs one more certification beside this exam: an active SC-200, SC-300 or SC-500. AZ-500 was retired on 31 August 2026 and is no longer on [Microsoft's list](https://learn.microsoft.com/en-us/credentials/certifications/cybersecurity-architect-expert/).
+The Expert credential needs one more certification besides this exam: an active SC-200, SC-300 or SC-500. AZ-500 was retired on 31 August 2026 and is no longer on [Microsoft's list](https://learn.microsoft.com/en-us/credentials/certifications/cybersecurity-architect-expert/).
 
 ## Using the site
 

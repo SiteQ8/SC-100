@@ -4,7 +4,7 @@
     "title": "Microsoft Cybersecurity Architect",
     "titleAr": "مهندس الأمن السيبراني من مايكروسوفت",
     "days": 4,
-    "delivery": "Instructor led",
+    "delivery": "Instructor-led",
     "audience": "Security professionals who hold SC-200, SC-300 or SC-500 and work on design.",
     "audienceAr": "العاملون في الأمن ممن يحملون SC-200 أو SC-300 أو SC-500 وعملهم التصميم لا الإعداد."
   },
@@ -79,7 +79,7 @@
           "title": "Resiliency against ransomware and other attacks",
           "titleAr": "الصمود أمام برمجيات الفدية وغيرها من الهجمات",
           "teach": [
-            "Prioritising threats to business critical assets",
+            "Prioritising threats to business-critical assets",
             "Business continuity and disaster recovery across hybrid and multicloud, with backup and restore that still work after an attack",
             "Why privileged access and BCDR are prioritised together in the ransomware guidance",
             "Evaluating how security updates are delivered and verified"
@@ -100,7 +100,7 @@
           "titleAr": "المعمارية المرجعية MCRA ومعيار أمن السحابة MCSB",
           "teach": [
             "Reading MCRA as a map of the points where systems integrate",
-            "Best practice controls for insider, external and supply chain attacks",
+            "Best-practice controls for insider, external and supply chain attacks",
             "Aligning an AI solution to MCSB",
             "Using the Zero Trust adoption framework to decide what comes first"
           ],
@@ -117,13 +117,13 @@
               "label": "AI against the cloud benchmark",
               "labelAr": "الذكاء الاصطناعي ومعيار أمن السحابة",
               "why": "Designing AI solutions that follow MCSB. Version 2 of the benchmark, still in preview, has a domain of its own for AI with seven controls.",
-              "whyAr": "تصميم حلول الذكاء الاصطناعي بما يوافق معيار MCSB، وفي نسخته الثانية التي ما زالت تجريبية محور خاص بالذكاء الاصطناعي فيه سبعة ضوابط."
+              "whyAr": "تصميم حلول الذكاء الاصطناعي بما يوافق معيار MCSB، وفي نسخته الثانية التي ما زالت تجريبية باب خاص بالذكاء الاصطناعي فيه سبعة ضوابط."
             },
             {
               "label": "The Zero Trust adoption framework",
               "labelAr": "إطار تبني انعدام الثقة",
               "why": "It took the place of the Rapid Modernization Plan (RaMP) in this objective. The framework starts from a business goal, such as meeting a regulation, and takes it through the stages of adoption.",
-              "whyAr": "حل في هذا الهدف محل خطة التحديث السريع (RaMP)، ويبدأ الإطار من هدف للمؤسسة مثل تلبية متطلب تنظيمي ثم يمضي به في مراحل التبني."
+              "whyAr": "جاء في هذا الهدف بدل خطة التحديث السريع (RaMP)، ويبدأ من غاية تريدها المؤسسة، كتلبية متطلب تنظيمي، ثم يمضي بها في مراحل التبني."
             }
           ]
         },
@@ -191,7 +191,7 @@
           "titleAr": "إدارة الهوية والوصول",
           "teach": [
             "Agent identities using Entra Agent ID with conditional access",
-            "Access design across SaaS, PaaS, IaaS, on premises and multicloud",
+            "Access design across SaaS, PaaS, IaaS, on-premises and multicloud",
             "Entra ID in hybrid and multicloud environments",
             "External identities, B2B and decentralised identity",
             "Modern authentication: conditional access, continuous access evaluation, risk scoring, protected actions",
@@ -199,7 +199,7 @@
             "Hardening AD DS, and managing secrets, keys and certificates"
           ],
           "trap": "Agent identity is new. It is built on the service principal but is an object of its own, with a blueprint, a sponsor and its own entries in the logs. Microsoft advises against an ordinary service principal or a user account for an agent, so do not choose one of those.",
-          "trapAr": "هوية الوكيل جديدة، وهي مبنية على حساب الخدمة (service principal) لكنها كائن قائم بذاته له مخطط (blueprint) ومسؤول عنه (sponsor) وقيود خاصة في السجلات، ولا تنصح مايكروسوفت بحساب خدمة عادي ولا بحساب مستخدم للوكيل، فلا تختر أحدهما.",
+          "trapAr": "هوية الوكيل جديدة، وهي مبنية على حساب الخدمة (service principal) لكنها كائن قائم بذاته له مخطط (blueprint) وشخص مسؤول عنه (sponsor) وسجلات خاصة به، ولا تنصح مايكروسوفت بحساب خدمة عادي ولا بحساب مستخدم للوكيل، فلا تختر أحدهما.",
           "taught": [
             {
               "day": 2,
@@ -211,7 +211,7 @@
               "label": "Agent identity",
               "labelAr": "هوية الوكيل",
               "why": "Entra Agent ID gives software agents identities of their own, under conditional access. No older course covers it, and it is the change most likely to turn up in a scenario question.",
-              "whyAr": "تمنح Entra Agent ID للوكلاء البرمجيين هويات خاصة بهم تخضع للوصول المشروط، وهذا موضوع جديد لا يغطيه أي مقرر أقدم، وهو الأرجح ظهورا في سؤال مبني على موقف."
+              "whyAr": "تمنح Entra Agent ID الوكلاء البرمجيين هويات خاصة بهم تخضع للوصول المشروط، وهذا موضوع جديد لا تغطيه المقررات الأقدم، وهو الأرجح ظهورا في سؤال مبني على موقف."
             }
           ]
         },
@@ -228,7 +228,7 @@
             "Secure workstations for privileged access, including remote"
           ],
           "trap": "The enterprise access model grew out of the old tier model and speaks of planes: control, management, and data and workload. If you think in tiers, translate first. Tier 0 became the control plane.",
-          "trapAr": "نما نموذج enterprise access model من نموذج الطبقات القديم، وصار يتكلم عن control plane وmanagement plane وdata/workload plane، فإن كنت تفكر بالطبقات فترجمها أولا، فالطبقة Tier 0 صارت control plane.",
+          "trapAr": "تطور enterprise access model من نموذج الطبقات القديم، وصار يتكلم عن control plane وmanagement plane وdata/workload plane، فإن كنت تفكر بالطبقات فترجمها أولا، فالطبقة Tier 0 صارت control plane.",
           "taught": [
             {
               "day": 2,
@@ -248,7 +248,7 @@
             "Validating alignment against standards and benchmarks in Defender for Cloud"
           ],
           "trap": "The question gives a regulation and wants a control, not the name of a product. Practise turning one into the other.",
-          "trapAr": "يذكر السؤال تنظيما ويطلب ضابطا لا اسم منتج، فتدرب على تحويل المطلوب إلى ضابط.",
+          "trapAr": "يذكر السؤال لائحة ويطلب ضابطا لا اسم منتج، فتدرب على تحويل متطلبات اللائحة إلى ضوابط.",
           "taught": [
             {
               "day": 2,
@@ -265,7 +265,7 @@
       "title": "Security solutions for infrastructure",
       "titleAr": "الحلول الأمنية للبنية التحتية",
       "framing": "Most of it is posture management and endpoints. The network part has been rewritten around Security Service Edge.",
-      "framingAr": "أكثر هذا المحور في إدارة الوضع الأمني ونقاط النهاية، وأعيدت كتابة أمن الشبكات فيه حول Security Service Edge.",
+      "framingAr": "أكثر هذا المحور في إدارة الوضع الأمني ونقاط النهاية، أما أمن الشبكات فيه فصار مبنيا على Security Service Edge.",
       "topics": [
         {
           "id": "D3.T1",
@@ -281,7 +281,7 @@
             "Security Exposure Management: attack paths, attack surface reduction, insights and initiatives"
           ],
           "trap": "Students merge three different things into one: Secure Score, posture management in Defender for Cloud, and Exposure Management, which now shows the findings of the other two in one place. Separate them early with a worked example.",
-          "trapAr": "ثلاثة أشياء مختلفة يجمعها الطلاب في واحد: Secure Score وإدارة الوضع الأمني في Defender for Cloud وExposure Management الذي صار يعرض نتائج الاثنين الآخرين في مكان واحد، ففرق بينها مبكرا بمثال تعمل عليه.",
+          "trapAr": "يخلط الطلاب بين ثلاثة أشياء: Secure Score وإدارة الوضع الأمني في Defender for Cloud وExposure Management الذي صار يعرض نتائج الاثنين الآخرين في مكان واحد، ففرق بينها من البداية بمثال تعمل عليه.",
           "taught": [
             {
               "day": 3,
@@ -339,11 +339,11 @@
           "teach": [
             "Evaluating a network design against stated security requirements",
             "Entra Internet Access as a secure web gateway",
-            "Entra Internet Access for Microsoft services, including cross tenant",
+            "Entra Internet Access for Microsoft services, including cross-tenant",
             "Entra Private Access"
           ],
           "trap": "Most of this objective is now Security Service Edge. Courses built on older material spend their time on network security groups and firewalls, and miss what is assessed.",
-          "trapAr": "صار أكثر هذا الهدف في Security Service Edge، والمقررات المبنية على مادة قديمة تنفق وقتها على مجموعات أمن الشبكة وجدران الحماية ويفوتها ما يقاس فعلا.",
+          "trapAr": "صار أكثر هذا الهدف في Security Service Edge، والمقررات المبنية على مادة قديمة تنفق وقتها على مجموعات أمان الشبكة وجدران الحماية ويفوتها ما يقاس فعلا.",
           "taught": [
             {
               "day": 3,
@@ -396,7 +396,7 @@
           "titleAr": "تأمين التطبيقات",
           "teach": [
             "Assessing the posture of an existing application portfolio",
-            "Threat modelling business critical applications",
+            "Threat modelling business-critical applications",
             "A full lifecycle application security strategy",
             "Standards and practices for the development process",
             "Mapping technologies onto application security requirements",
@@ -439,7 +439,7 @@
               "label": "Data in AI workloads",
               "labelAr": "بيانات تطبيقات الذكاء الاصطناعي",
               "why": "Securing the data that AI workloads use. It is listed apart from data at rest and in transit.",
-              "whyAr": "أمن البيانات التي تستعملها تطبيقات الذكاء الاصطناعي، وهو غير أمن البيانات المخزنة والمنقولة."
+              "whyAr": "أمن البيانات التي تستعملها تطبيقات الذكاء الاصطناعي، ويذكره الدليل منفصلا عن أمن البيانات المخزنة والمنقولة."
             }
           ]
         }
@@ -452,7 +452,7 @@
       "labelAr": "هوية الوكيل",
       "topic": "D2.T2",
       "why": "Entra Agent ID gives software agents identities of their own, under conditional access. No older course covers it, and it is the change most likely to turn up in a scenario question.",
-      "whyAr": "تمنح Entra Agent ID للوكلاء البرمجيين هويات خاصة بهم تخضع للوصول المشروط، وهذا موضوع جديد لا يغطيه أي مقرر أقدم، وهو الأرجح ظهورا في سؤال مبني على موقف."
+      "whyAr": "تمنح Entra Agent ID الوكلاء البرمجيين هويات خاصة بهم تخضع للوصول المشروط، وهذا موضوع جديد لا تغطيه المقررات الأقدم، وهو الأرجح ظهورا في سؤال مبني على موقف."
     },
     {
       "label": "Secure AI adoption",
@@ -466,21 +466,21 @@
       "labelAr": "الذكاء الاصطناعي ومعيار أمن السحابة",
       "topic": "D1.T2",
       "why": "Designing AI solutions that follow MCSB. Version 2 of the benchmark, still in preview, has a domain of its own for AI with seven controls.",
-      "whyAr": "تصميم حلول الذكاء الاصطناعي بما يوافق معيار MCSB، وفي نسخته الثانية التي ما زالت تجريبية محور خاص بالذكاء الاصطناعي فيه سبعة ضوابط."
+      "whyAr": "تصميم حلول الذكاء الاصطناعي بما يوافق معيار MCSB، وفي نسخته الثانية التي ما زالت تجريبية باب خاص بالذكاء الاصطناعي فيه سبعة ضوابط."
     },
     {
       "label": "The Zero Trust adoption framework",
       "labelAr": "إطار تبني انعدام الثقة",
       "topic": "D1.T2",
       "why": "It took the place of the Rapid Modernization Plan (RaMP) in this objective. The framework starts from a business goal, such as meeting a regulation, and takes it through the stages of adoption.",
-      "whyAr": "حل في هذا الهدف محل خطة التحديث السريع (RaMP)، ويبدأ الإطار من هدف للمؤسسة مثل تلبية متطلب تنظيمي ثم يمضي به في مراحل التبني."
+      "whyAr": "جاء في هذا الهدف بدل خطة التحديث السريع (RaMP)، ويبدأ من غاية تريدها المؤسسة، كتلبية متطلب تنظيمي، ثم يمضي بها في مراحل التبني."
     },
     {
       "label": "Data in AI workloads",
       "labelAr": "بيانات تطبيقات الذكاء الاصطناعي",
       "topic": "D4.T3",
       "why": "Securing the data that AI workloads use. It is listed apart from data at rest and in transit.",
-      "whyAr": "أمن البيانات التي تستعملها تطبيقات الذكاء الاصطناعي، وهو غير أمن البيانات المخزنة والمنقولة."
+      "whyAr": "أمن البيانات التي تستعملها تطبيقات الذكاء الاصطناعي، ويذكره الدليل منفصلا عن أمن البيانات المخزنة والمنقولة."
     },
     {
       "label": "Copilot under a new name",
@@ -511,7 +511,7 @@
           "topics": [
             "D1.T1"
           ],
-          "aim": "Ranking the business critical assets, then BCDR, then the link with privileged access that protects the restore itself.",
+          "aim": "Ranking the business-critical assets, then BCDR, then the link with privileged access that protects the restore itself.",
           "aimAr": "ترتيب الأصول الحرجة، ثم استمرارية الأعمال والتعافي، ثم صلتهما بالصلاحيات الحساسة التي تحمي الاستعادة نفسها."
         },
         {
@@ -559,7 +559,7 @@
             "D2.T2"
           ],
           "aim": "Conditional access as a statement of what the policy wants, and agent identity as a case of its own, built on the service principal and governed apart from it.",
-          "aimAr": "الوصول المشروط تعبير عما تريده السياسة، وهوية الوكيل حالة قائمة بذاتها، مبنية على حساب الخدمة ولها حوكمتها."
+          "aimAr": "الوصول المشروط بوصفه تعبيرا عما تريده السياسة، ثم هوية الوكيل وهي حالة قائمة بذاتها مبنية على حساب الخدمة ولها حوكمتها."
         },
         {
           "slot": 3,
@@ -569,7 +569,7 @@
             "D2.T3"
           ],
           "aim": "The enterprise access model in Microsoft's current words, with PIM, entitlement management and access reviews as governance.",
-          "aimAr": "نموذج enterprise access model بمصطلحات مايكروسوفت الحالية، وPIM وإدارة الاستحقاقات ومراجعات الوصول على أنها حوكمة."
+          "aimAr": "شرح enterprise access model بمصطلحات مايكروسوفت الحالية، ثم PIM وإدارة الاستحقاقات ومراجعات الوصول على أنها من الحوكمة."
         },
         {
           "slot": 4,
@@ -626,7 +626,7 @@
             "D3.T4"
           ],
           "aim": "Entra Internet Access and Entra Private Access. This objective replaced the older network content that some students may have studied.",
-          "aimAr": "Entra Internet Access وEntra Private Access، وهذا الهدف حل محل محتوى الشبكات القديم الذي ربما درسه الطلاب."
+          "aimAr": "Entra Internet Access وEntra Private Access، وقد أخذ هذا الهدف مكان محتوى الشبكات القديم الذي ربما درسه بعض الطلاب."
         }
       ]
     },
@@ -653,7 +653,7 @@
             "D4.T2"
           ],
           "aim": "Threat modelling, lifecycle strategy, API security and the web application firewall, then workload identity compared with agent identity.",
-          "aimAr": "نمذجة التهديدات وأمن دورة الحياة والواجهات البرمجية وجدار حماية التطبيقات، ثم المقارنة بين هوية حمل العمل وهوية الوكيل."
+          "aimAr": "نمذجة التهديدات وأمن دورة الحياة وواجهات البرمجة وجدار حماية التطبيقات، ثم المقارنة بين هوية حمل العمل وهوية الوكيل."
         },
         {
           "slot": 3,
