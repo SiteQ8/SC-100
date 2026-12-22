@@ -1,26 +1,15 @@
 #!/usr/bin/env python3
-"""Verify non GitHub resources by fetching them.
-
-The GitHub half of this catalogue is verified through an API that answers
-honestly. The open web does not. A link can be dead, quietly moved, parked by a
-squatter, or perfectly alive but refusing an automated request, and treating all
-four the same would either drop good resources or publish dead ones.
-
-So the classification is deliberate:
+"""Fetch each link and say what happened.
 
   ok          answered normally
-  moved       answered, but from a different host than the one we asked for
-  blocked     refused the automated request, which says nothing about the site
+  moved       answered, but from another host than the one asked for
+  blocked     refused a scripted request, which says nothing about the page
   down        the server answered with a fault of its own, so it is broken now
-              rather than gone, and may well be fine tomorrow
+              and may be back tomorrow
   dead        answered that the page does not exist
   unreachable no answer at all
 
-Only dead and unreachable are treated as failures. Blocked and down resources
-are kept and labelled, because Cloudflare turning away a script is not evidence
-that a training platform has shut down, and a certificate search returning a
-gateway error on a bad afternoon is not evidence that it has closed. Pretending
-otherwise would quietly delete the most used services in the catalogue.
+Only dead and unreachable count as failures. The others are kept and labelled.
 """
 
 import concurrent.futures

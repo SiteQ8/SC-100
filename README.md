@@ -1,32 +1,23 @@
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
+    <img src="about/logo.svg" height="84" alt="SC-100">
+  </picture>
+</p>
+<!-- /logo -->
+
 # SC-100
 
-**Microsoft Cybersecurity Architect**
-The study site for everyone who has sat this course, and for everyone who will.
+The study site for the students of my course on SC-100, the Microsoft Cybersecurity Architect exam. It holds the 14 objectives of the exam in four domains, what changed in them in 2026, where students go wrong and what to read, in English and Arabic.
 
-[Open the site](https://siteq8.github.io/SC-100/) · [Official study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-100)
+Open it at https://siteq8.github.io/SC-100/. The authority on the exam is Microsoft's [official study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-100), and this site does not replace it.
 
----
+![The objectives on the SC-100 page](about/shot-en.webp)
 
-## What this is
+## Check the age of your material first
 
-Built from the skills measured **as of 21 October 2026**, checked against the
-official study guide on 30 October 2026. Four domains, 14 topics, 16 timed
-sessions across four days, and 48 reference links that are fetched on every
-build.
-
-It is not tied to one delivery. The agenda is the shape of the course, in day
-numbers, and the dates belong to the cohorts in `data/agenda.py`. A student from
-any session opens the same fourteen objectives, finds their own dates under
-Agenda, and is told when the blueprint has moved since the room they sat in.
-Adding a session is one entry in `COHORTS`, and the build checks its dates span
-the four teaching days.
-
-## Read this before using any other SC-100 material
-
-At the time this was written, several widely read study sites still describe a
-domain called **Design a Zero Trust strategy and architecture (30 to 35%)**.
-
-That domain no longer exists. The current blueprint is:
+The site follows the skills measured as of 21 October 2026, compared with the study guide on 30 October 2026.
 
 | Domain | Weight |
 | --- | --- |
@@ -35,105 +26,87 @@ That domain no longer exists. The current blueprint is:
 | Design security solutions for infrastructure | 25 to 30% |
 | Design security solutions for applications and data | 20 to 25% |
 
-Zero Trust is now taught inside the first domain as a lens rather than as a
-third of the exam. A course built from the older sources spends a day on a
-weighting that is gone and misses what replaced it.
+When this was written, several study sites still described a domain called Design a Zero Trust strategy and architecture, at 30 to 35%. It no longer exists, and Zero Trust is now part of the first domain.
 
-## What changed in 2026
+Microsoft revised the exam twice in 2026. Eleven subjects entered it or grew, among them agent identity in Entra Agent ID, secure AI adoption, the security of data in AI workloads, Security Exposure Management, and a network objective rewritten around Security Service Edge. The October revision left the domains and weights as they were and changed two names: Copilot for Microsoft 365 became Microsoft 365 Copilot, and SOAR is spelled out as security orchestration, automation and response.
 
-Eleven items entered or grew in the recent revisions and are flagged in the
-material, because a course written from older material is silently out of date
-on exactly these points. The largest are agent identity through Entra Agent ID,
-secure AI adoption as a named strategy objective, AI workload data security,
-Copilot data controls, Security Exposure Management, and the rewrite of the
-network objective around Security Service Edge.
+## Using the site
 
-## What the October 2026 revision changed
+- **All objectives** lists the 14 objectives. Open one to see what it covers, where students go wrong and what to read. A tick marks it as covered and is kept in your browser.
+- **What changed** lists the eleven subjects of 2026. If you took the course before the last revision, start there.
+- **Agenda** shows the four days of the course, session by session, and the dates it was given.
 
-Microsoft revised the blueprint on 21 October, the second revision of the year.
-The weightings and the four domains did not move. Two things in the wording did,
-and both matter in a classroom:
+An address such as https://siteq8.github.io/SC-100/#D2.T3 opens one objective. Titles, explanations and change notes are in both languages. The points inside each objective stay in English on purpose, because the exam and the product names are in English.
 
-**Copilot for Microsoft 365 is now Microsoft 365 Copilot.** The objective was
-renamed, so the older name now dates whoever says it out loud.
+## The files
 
-**SOAR is spelled out as security orchestration, automation and response.** The
-previous wording said automated response.
+| File | What it holds |
+| --- | --- |
+| `data/objectives.py` | The domains and objectives, what changed in 2026, and where students go wrong |
+| `data/agenda.py` | The four days, and the dates of each course given |
+| `data/links.txt` | The reading links, one a line, with the objective each belongs to |
+| `data/course.json` | The three together, written by `scripts/build.py` |
+| `src/index.template.html` | The page |
 
-Neither is hard to teach. Both are easy to get wrong from material written
-before October.
-
-## What is checked on every build
-
-**Links.** Microsoft Learn reorganises constantly and a deck full of dead URLs
-is embarrassing in front of a room. Every reference is fetched, and a link that
-has moved is followed and recorded at its new address.
-
-**Agenda coverage.** Every session names the objective ids it teaches, and the
-build fails if a session references an objective that does not exist, or if any
-objective has no session. The teaching plan cannot silently drift from the
-blueprint.
-
-**Cohort dates.** Each session taught is real ISO dates, in order, spanning the
-four teaching days, or the build stops. A cohort that ended before the current
-blueprint date is marked on the site, because those students were taught against
-a map Microsoft has since revised and that is the first thing they need to know.
-
-**Reading coverage.** A topic with no verified reading leaves a student nowhere
-to go after the session, so that is a fault too.
-
-**Both languages.** Every topic carries its guidance in English and Arabic, and
-every 2026 change note does too. The build fails if one is missing.
-
-**Blueprint freshness.** The build warns after 45 days and refuses to run after
-90 days since the blueprint was last verified against the study guide. This
-exists because the repository went seven weeks without a check and carried a
-renamed product the whole time. A claim about being current has to be enforced
-or it is just a claim.
-
-## A deliberate choice about language
-
-Topic titles, framing and the note on where students go wrong exist in both
-languages. The teaching points stay in English on purpose. The exam is in
-English, the product names are in English, and translating a term like
-Conditional Access would harm a student in the room rather than help them.
-
-## Rebuilding
+To correct a sentence, change it in the source and rebuild the page. To add a course, add an entry to `COHORTS` in `data/agenda.py`.
 
 ```
-python3 scripts/build.py        verify links and blueprint integrity
-python3 scripts/build_site.py   rebuild the companion page
+python3 scripts/build_site.py   rebuild the page from the sources
+python3 scripts/build.py        fetch every link, check the data, write data/course.json
 ```
 
-Use `--strict` on the first to fail on any unusable link. A daily workflow runs
-both, so a link that dies between now and delivery is caught rather than found
-live.
+Both need Python 3 and nothing else. A workflow runs them every day.
 
-## The site
+## What the build checks
 
-One page, no external requests, works offline. Objectives are collapsed by
-default and each one shows which day and session teaches it, so a student can
-scan fourteen objectives rather than scroll five thousand pixels of open prose.
+- Every link is fetched. One that has moved is recorded at its new address, and one that is dead is left out and reported. With `--strict` the build stops instead.
+- Every session of the agenda names objectives that exist, and every objective is taught in some session, or the build stops.
+- The dates of a course are real, in order, and span the four days.
+- Every title, explanation and change note has its Arabic, or the page is not built.
+- The build warns when 45 days have passed since the blueprint was last compared with the study guide, and stops after 90.
 
-A student arriving cold gets the path in four steps, and dismisses it for good
-once they know it. Search runs across titles, teaching points, traps and change
-notes in both languages, and opens whatever it matches. The 2026 changes sit
-inline on the objectives they affect rather than in a tab of their own, with a
-filter to show only those, which is where a returning student starts. Ticking an
-objective as covered is kept in the browser for that one reader, with a way to
-clear it, and the page works the same when storage is unavailable.
+<!-- about -->
+## The author and the book
 
-## Structure
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-```
-data/objectives.py   the blueprint, with what changed and where students trip
-data/agenda.py       the four day plan, proportioned to exam weight
-data/links.txt       reference links, one per objective id
-scripts/build.py     verification and assembly
-```
+SC-100 is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Microsoft revised this exam twice in 2026. Each revision shows what a security architect is now expected to know, agent identity for one, and so what the chapters on architecture and identity need in their next edition. It adds:
+
+- The design questions behind an architecture exam: which framework fits the case and which control meets the requirement (chapter 11, Security Architecture in Practice)
+- Where zero trust sits in Microsoft’s current blueprint, with links to its documentation (chapter 12, Zero Trust Architecture)
+- What an advanced certificate asks of a security architect, objective by objective (chapter 21, People, Culture and Workforce)
+
+The [About page](https://siteq8.github.io/SC-100/about/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+موقع دراسة لاختبار SC-100 أعده علي العنزي لطلاب دورته، وفيه أهداف الاختبار الأربعة عشر وما تغير فيها عام 2026 وأين يخطئ الطلاب.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+نقحت مايكروسوفت هذا الاختبار مرتين في 2026، وكل تنقيح يدل على ما صار مطلوبا من مهندس الأمن مثل هوية الوكلاء البرمجيين، فيدل كذلك على ما تحتاجه فصول المعمارية والهوية في الطبعة القادمة.
+
+- أسئلة التصميم التي يقوم عليها اختبار المعمارية، أي إطار يناسب الحالة وأي ضابط يلبي المتطلب (الفصل 13، المعمارية الأمنية)
+- موضع انعدام الثقة في مخطط مايكروسوفت الحالي مع روابط وثائقه (الفصل 13، المعمارية الأمنية)
+- ما تطلبه شهادة متقدمة من مهندس الأمن هدفا هدفا (الفصل 19، المسيرة المهنية في أمن المعلومات)
+
+في [صفحة عن الأداة](https://siteq8.github.io/SC-100/about/ar/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
+
+</div>
+<!-- /about -->
 
 ## Licence
 
-MIT for the course material. Exam objectives belong to Microsoft and the
-authoritative list is the study guide linked above, which students should be
-sent to rather than to any paraphrase.
+MIT for the course material. The exam and its objectives belong to Microsoft.

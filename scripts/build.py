@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Assemble the course dataset and verify everything it points at.
+"""Check the course data and write data/course.json.
 
-Two things go wrong with course material. Links rot, because Microsoft Learn
-reorganises constantly and a deck full of dead URLs is embarrassing in front of
-a room. And the agenda drifts from the objectives, so a day is spent on
-something the exam no longer weights.
+Two things go wrong with course material. Links die, because Microsoft Learn
+moves its pages, and the agenda drifts from the objectives, so a day is spent on
+something the exam no longer weighs.
 
-Both are checked here rather than trusted. Every link is fetched. Every session
-must name topics that exist, and every objective topic must be taught by some
-session, so nothing on the exam is silently missing from the delivery.
+Both are checked here. Every link is fetched, every session must name topics
+that exist, and every topic must be taught in some session.
+
+assemble() puts the sources together without the network. build_site.py uses it
+too, so a corrected sentence reaches the page without waiting for the links.
 """
 
 import json
@@ -24,12 +25,75 @@ from agenda import AGENDA, COHORTS, COURSE, RHYTHM  # noqa: E402
 from webcheck import check_all  # noqa: E402
 
 OUT = ROOT / "data" / "course.json"
+LINKS = ROOT / "data" / "links.txt"
 
 # Microsoft revised SC-100 twice in 2026, in July and again in October, so a
-# quarter is the longest the blueprint can go unverified before the build stops.
+# quarter is the longest the blueprint can go unread before the build stops.
 STALE_WARN_DAYS = 45
 STALE_AFTER_DAYS = 90
-LINKS = ROOT / "data" / "links.txt"
+
+
+def read_links():
+    """One link a line: topic id, address, and the name the reader sees."""
+    rows = []
+    for line in LINKS.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        tid, url, *name = (part.strip() for part in line.split("|", 2))
+        rows.append((tid, url, name[0] if name else
+                     url.rstrip("/").split("/")[-1].replace("-", " ")))
+    return rows
+
+
+def assemble(resources, built):
+    """The course as the page reads it, from the sources and the checked links."""
+    names = {(tid, url): name for tid, url, name in read_links()}
+    resources = [dict(r, title=names.get((r["topic"], r["requested"]), r["title"]))
+                 for r in resources]
+
+    taught_in = {}
+    for day in AGENDA:
+        for s in day["sessions"]:
+            for tid in s["topics"]:
+                taught_in.setdefault(tid, []).append(
+                    {"day": day["day"], "slot": s["slot"]})
+
+    # The change sits on the objective it belongs to, so a student meets it there.
+    changed = {}
+    for label, labelAr, tid, why, whyAr in NEW_IN_2026:
+        changed.setdefault(tid, []).append(
+            {"label": label, "labelAr": labelAr, "why": why, "whyAr": whyAr})
+
+    domains = [dict(d, topics=[dict(t, taught=taught_in.get(t["id"], []),
+                                    changed=changed.get(t["id"], []))
+                               for t in d["topics"]])
+               for d in DOMAINS]
+
+    # A room that left before the current blueprint date is marked, because those
+    # students need to see what has changed since.
+    cohorts = [dict(c, revised=c["to"] < SOURCE["skills_measured_as_of"])
+               for c in COHORTS]
+
+    return {
+        "course": COURSE,
+        "source": SOURCE,
+        "built": built,
+        "cohorts": cohorts,
+        "rhythm": [{"from": a, "to": b, "label": c} for a, b, c in RHYTHM],
+        "domains": domains,
+        "new_in_2026": [{"label": l, "labelAr": la, "topic": t, "why": w, "whyAr": wa}
+                        for l, la, t, w, wa in NEW_IN_2026],
+        "agenda": AGENDA,
+        "resources": resources,
+        "counts": {
+            "domains": len(domains),
+            "topics": sum(len(d["topics"]) for d in domains),
+            "sessions": sum(len(d["sessions"]) for d in AGENDA),
+            "resources": len(resources),
+            "new_items": len(NEW_IN_2026),
+            "cohorts": len(cohorts),
+        },
+    }
 
 
 def main():
@@ -41,18 +105,17 @@ def main():
         for t in d["topics"]:
             if t["id"] in topics:
                 faults.append(f"duplicate topic id {t['id']}")
-            topics[t["id"]] = dict(t, domain=d["id"])
+            topics[t["id"]] = t
 
-    # Every flagged 2026 change must attach to a topic that exists, otherwise
-    # the warning is about something the course does not actually teach.
+    # Every change must attach to a topic that exists, otherwise the note is
+    # about something the course does not teach.
     for label, labelAr, tid, why, whyAr in NEW_IN_2026:
         if tid not in topics:
             faults.append(f"2026 change '{label}' points at unknown topic {tid}")
         if not labelAr or not whyAr:
             faults.append(f"2026 change '{label}' has no Arabic")
 
-    # A cohort is a promise to a specific room, so its dates are checked rather
-    # than trusted: real ISO dates, in order, spanning the four teaching days.
+    # The dates of a cohort: real ISO dates, in order, spanning the teaching days.
     for c in COHORTS:
         try:
             a, b = date.fromisoformat(c["from"]), date.fromisoformat(c["to"])
@@ -66,7 +129,7 @@ def main():
         if not c.get("labelAr"):
             faults.append(f"cohort '{c['label']}' has no Arabic label")
 
-    # The agenda and the objective map must agree in both directions.
+    # The agenda and the objectives must agree in both directions.
     taught = set()
     for day in AGENDA:
         for s in day["sessions"]:
@@ -78,28 +141,22 @@ def main():
     if untaught:
         faults.append(f"objectives with no session: {untaught}")
 
-    # Resources, verified by fetching.
-    pairs = []
-    for line in LINKS.read_text(encoding="utf-8").strip().splitlines():
-        if not line.strip() or line.startswith("#"):
-            continue
-        tid, url = line.split("|", 1)
+    links = read_links()
+    for tid, url, _ in links:
         if tid not in topics:
             faults.append(f"resource attached to unknown topic {tid}: {url}")
-        pairs.append((tid, url.strip()))
 
-    print(f"verifying {len(pairs)} links")
-    results = check_all([u for _, u in pairs], workers=8)
+    print(f"checking {len(links)} links")
+    results = check_all([url for _, url, _ in links], workers=8)
     resources, dead = [], []
-    for tid, url in pairs:
+    for tid, url, name in links:
         r = results[url]
         if r["state"] in ("dead", "unreachable"):
             dead.append(f"{tid}  {r['state']} {r.get('status')}  {url}")
             continue
         resources.append({
             "topic": tid, "url": r["final"], "requested": url,
-            "state": r["state"], "status": r["status"],
-            "title": url.rstrip("/").split("/")[-1].replace("-", " "),
+            "state": r["state"], "status": r["status"], "title": name,
         })
     states = {}
     for r in resources:
@@ -112,82 +169,36 @@ def main():
     # A topic with no reading leaves a student nowhere to go after the session.
     bare = sorted(t for t in topics if not any(r["topic"] == t for r in resources))
     if bare:
-        faults.append(f"topics with no verified reading: {bare}")
+        faults.append(f"topics with no working link: {bare}")
 
     if faults:
         print(f"\n{len(faults)} fault(s):", *faults, sep="\n  ", file=sys.stderr)
         if strict or any("unknown" in f or "no session" in f for f in faults):
             sys.exit(1)
 
-    taught_in = {}
-    for day in AGENDA:
-        for s in day["sessions"]:
-            for tid in s["topics"]:
-                taught_in.setdefault(tid, []).append(
-                    {"day": day["day"], "slot": s["slot"]})
-    for d in DOMAINS:
-        for tp in d["topics"]:
-            tp["taught"] = taught_in.get(tp["id"], [])
-
-    # Which objectives changed in the 2026 revisions, so the badge can sit on the
-    # objective rather than in a tab of its own.
-    changed = {}
-    for label, labelAr, tid, why, whyAr in NEW_IN_2026:
-        changed.setdefault(tid, []).append(
-            {"label": label, "labelAr": labelAr, "why": why, "whyAr": whyAr})
-    for d in DOMAINS:
-        for tp in d["topics"]:
-            tp["changed"] = changed.get(tp["id"], [])
-
-    # This repository's whole claim is that it tracks the current blueprint.
-    # Nothing enforced that, and it sat seven weeks stale with a product name
-    # Microsoft had since renamed. The check is now part of the build.
+    # The site says it follows the current blueprint, so the build stops when
+    # nobody has read the study guide for a quarter.
     stale = (date.today() - date.fromisoformat(SOURCE["checked"])).days
     if stale > STALE_AFTER_DAYS:
-        print(f"\nBlueprint last verified {stale} days ago against the study guide at",
+        print(f"\nThe blueprint was last read {stale} days ago, in the study guide at",
               file=sys.stderr)
         print(f"  {SOURCE['url']}", file=sys.stderr)
-        print("Re-read it, update skills_measured_as_of and checked in data/objectives.py,",
+        print("Read it again, update skills_measured_as_of and checked in data/objectives.py,",
               file=sys.stderr)
-        print("then rebuild. Microsoft revises these without notice.", file=sys.stderr)
+        print("then rebuild. Microsoft revises it without notice.", file=sys.stderr)
         sys.exit(1)
     if stale > STALE_WARN_DAYS:
-        print(f"  blueprint verified {stale} days ago, re-check soon")
+        print(f"  the blueprint was last read {stale} days ago, read it again soon")
 
-    # A student taught before the blueprint moved was taught against a map
-    # Microsoft has since revised, and that is the one thing they most need to
-    # know on arriving here, so the page is told which cohorts those were.
-    cohorts = [dict(c, revised=c["to"] < SOURCE["skills_measured_as_of"])
-               for c in COHORTS]
-
-    course = {
-        "course": COURSE,
-        "source": SOURCE,
-        "built": date.today().isoformat(),
-        "cohorts": cohorts,
-        "rhythm": [{"from": a, "to": b, "label": c} for a, b, c in RHYTHM],
-        "domains": DOMAINS,
-        "new_in_2026": [{"label": l, "labelAr": la, "topic": t, "why": w, "whyAr": wa}
-                        for l, la, t, w, wa in NEW_IN_2026],
-        "agenda": AGENDA,
-        "resources": resources,
-        "counts": {
-            "domains": len(DOMAINS),
-            "topics": len(topics),
-            "sessions": sum(len(d["sessions"]) for d in AGENDA),
-            "resources": len(resources),
-            "new_items": len(NEW_IN_2026),
-            "cohorts": len(cohorts),
-        },
-    }
+    course = assemble(resources, date.today().isoformat())
     OUT.write_text(json.dumps(course, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     c = course["counts"]
     print(f"\ncourse.json  {c['domains']} domains, {c['topics']} topics, "
-          f"{c['sessions']} sessions, {c['resources']} verified links")
+          f"{c['sessions']} sessions, {c['resources']} working links")
     print(f"  skills measured as of {SOURCE['skills_measured_as_of']}, checked {SOURCE['checked']}")
-    stale_cohorts = [c["label"] for c in cohorts if c["revised"]]
-    print(f"  {len(cohorts)} cohort(s) taught" +
-          (f", blueprint revised since: {', '.join(stale_cohorts)}" if stale_cohorts else ""))
+    before = [c["label"] for c in course["cohorts"] if c["revised"]]
+    print(f"  {len(course['cohorts'])} cohort(s) taught" +
+          (f", blueprint revised since: {', '.join(before)}" if before else ""))
 
 
 if __name__ == "__main__":

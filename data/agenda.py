@@ -1,17 +1,15 @@
-"""The shape of the course, and the sessions where it has been taught.
+"""The shape of the course, and the times it has been given.
 
-Time is allocated in proportion to exam weight rather than to how interesting a
-topic is to teach. The two heaviest domains each get a full day, the two lighter
-ones share the remaining time with the opening and the exam strategy session.
+Time follows the weight of the exam. The two heaviest domains get a full day
+each, and the two lighter ones share the rest with the opening and the session
+on exam strategy.
 
-The agenda carries day numbers, not calendar dates. A date belongs to a cohort,
-not to the course, so a student who attended in September and a student who
-attends next year read the same four days and find their own dates in COHORTS.
-Add a session here when it is taught and the site serves that room too.
+The agenda carries day numbers and no dates. A date belongs to a cohort, so a
+student from September and a student from next year read the same four days and
+find their own dates in COHORTS. Add an entry there when the course is given.
 
-Each session names the topic ids it covers so the agenda and the objective map
-cannot drift apart. The build fails if a session references a topic that does
-not exist.
+Each session names the topic ids it covers. The build stops when a session names
+a topic that does not exist.
 """
 
 COURSE = {
@@ -20,17 +18,17 @@ COURSE = {
     "titleAr": "مهندس الأمن السيبراني من مايكروسوفت",
     "days": 4,
     "delivery": "Instructor led",
-    "audience": "Security professionals holding SC-200, SC-300 or AZ-500 who design rather than configure.",
-    "audienceAr": "مختصو الأمن الحاصلون على إحدى الشهادات المؤهلة ممن يصممون لا يعدّون.",
+    "audience": "Security professionals who hold SC-200, SC-300 or AZ-500 and work on design.",
+    "audienceAr": "العاملون في الأمن ممن يحملون SC-200 أو SC-300 أو AZ-500 وعملهم التصميم لا الإعداد.",
 }
 
-# Every session taught, oldest first. The build checks each span covers the four
-# teaching days, and marks a cohort whose room left before the blueprint moved,
-# because those students were taught against a map Microsoft has since revised.
+# Every course given, oldest first. The build checks that each one spans the four
+# days, and marks a course that ended before the current blueprint date, because
+# the exam has been revised since those students sat in the room.
 COHORTS = [
     {
         "label": "September 2026",
-        "labelAr": "سبتمبر ٢٠٢٦",
+        "labelAr": "سبتمبر 2026",
         "from": "2026-09-14",
         "to": "2026-09-17",
     },
@@ -51,24 +49,24 @@ AGENDA = [
     {
         "day": 1,
         "theme": "Framing, frameworks and priorities",
-        "themeAr": "التأطير والأطر والأولويات",
+        "themeAr": "طريقة الاختبار والأطر والأولويات",
         "sessions": [
             {"slot": 1, "title": "How this exam thinks",
              "titleAr": "كيف يفكر هذا الاختبار", "topics": [],
-             "aim": "Establish that every question is an architectural decision under constraints, not a configuration recall. Walk one full case study before any content.",
-             "aimAr": "ترسيخ أن كل سؤال قرار معماري تحت قيود لا استرجاعا لإعداد، مع استعراض حالة كاملة قبل أي محتوى."},
+             "aim": "Every question is an architecture decision under constraints. We walk through one full case study before any content.",
+             "aimAr": "كل سؤال قرار معماري له قيود ولا يطلب منك تذكر إعداد، ونبدأ بحالة كاملة قبل أي محتوى."},
             {"slot": 2, "title": "Resiliency and ransomware",
-             "titleAr": "المرونة وبرمجيات الفدية", "topics": ["D1.T1"],
-             "aim": "Prioritisation of business critical assets, then BCDR, then the privileged access link that makes restore survivable.",
-             "aimAr": "ترتيب الأصول الحرجة أولا ثم استمرارية الأعمال ثم صلة الوصول المتميز التي تجعل الاستعادة قابلة للنجاة."},
-            {"slot": 3, "title": "MCRA, MCSB and Zero Trust as a lens",
-             "titleAr": "المعمارية المرجعية والمعيار والثقة الصفرية عدسةً", "topics": ["D1.T2"],
-             "aim": "Read MCRA as integration points. Place Zero Trust correctly: a lens inside this objective, not the separate domain older material describes.",
-             "aimAr": "قراءة المعمارية المرجعية بوصفها نقاط تكامل، ووضع الثقة الصفرية موضعها الصحيح عدسةً داخل هذا الهدف لا مجالا مستقلا كما تصفه المواد الأقدم."},
+             "titleAr": "الصمود وبرمجيات الفدية", "topics": ["D1.T1"],
+             "aim": "Ranking the business critical assets, then BCDR, then the link with privileged access that protects the restore itself.",
+             "aimAr": "ترتيب الأصول الحرجة، ثم استمرارية الأعمال والتعافي، ثم صلتهما بالصلاحيات الحساسة التي تحمي الاستعادة نفسها."},
+            {"slot": 3, "title": "MCRA, MCSB and Zero Trust",
+             "titleAr": "MCRA وMCSB وانعدام الثقة", "topics": ["D1.T2"],
+             "aim": "Reading MCRA as integration points between systems, and putting Zero Trust where it now belongs, inside this objective. Older material describes it as a domain of its own.",
+             "aimAr": "قراءة المعمارية المرجعية على أنها نقاط ربط بين الأنظمة، ووضع انعدام الثقة في مكانه الصحيح داخل هذا الهدف لا في محور مستقل كما تصفه المادة القديمة."},
             {"slot": 4, "title": "CAF, WAF, landing zones and DevSecOps",
-             "titleAr": "أطر التبني والتصميم ومناطق الهبوط", "topics": ["D1.T3"],
-             "aim": "Separate CAF from WAF with a worked example. Introduce secure AI adoption as a strategy question.",
-             "aimAr": "الفصل بين الإطارين بمثال عملي، وتقديم تبني الذكاء الاصطناعي الآمن بوصفه سؤال استراتيجية."},
+             "titleAr": "CAF وWAF والبيئة التأسيسية وDevSecOps", "topics": ["D1.T3"],
+             "aim": "Telling CAF from WAF with a worked example, then secure AI adoption as a question of strategy.",
+             "aimAr": "التفريق بين CAF وWAF بمثال، ثم تبني الذكاء الاصطناعي بأمان بوصفه سؤالا في الاستراتيجية."},
         ],
     },
     {
@@ -77,21 +75,21 @@ AGENDA = [
         "themeAr": "العمليات والهوية والامتثال",
         "sessions": [
             {"slot": 1, "title": "SIEM, XDR and coverage",
-             "titleAr": "إدارة الأحداث والكشف الممتد والتغطية", "topics": ["D2.T1"],
-             "aim": "What Sentinel answers versus what Defender XDR answers. Coverage assessed against Enterprise, Mobile and ICS matrices.",
-             "aimAr": "ما يجيب عنه سنتينل مقابل ما يجيب عنه ديفندر، والتغطية مقاسة أمام مصفوفات المؤسسات والمحمول وأنظمة التحكم الصناعي."},
+             "titleAr": "SIEM وXDR ومدى التغطية", "topics": ["D2.T1"],
+             "aim": "What Sentinel answers and what Defender XDR answers, then coverage measured against the Enterprise, Mobile and ICS matrices.",
+             "aimAr": "ما الذي يجيب عنه Sentinel وما الذي يجيب عنه Defender XDR، ثم قياس التغطية على مصفوفات Enterprise وMobile وICS."},
             {"slot": 2, "title": "Identity and access, including agent identity",
-             "titleAr": "الهوية والوصول ومنها هوية الوكيل", "topics": ["D2.T2"],
-             "aim": "Conditional access as the expression of intent. Teach agent identity as its own case so it is not collapsed into service principals.",
-             "aimAr": "الوصول المشروط تعبيرا عن النية، وتدريس هوية الوكيل حالةً قائمة بذاتها كي لا تُدمج مع الهويات الخدمية."},
+             "titleAr": "الهوية والوصول وهوية الوكيل", "topics": ["D2.T2"],
+             "aim": "Conditional access as a statement of what the policy wants, and agent identity as a case of its own, apart from service principals.",
+             "aimAr": "الوصول المشروط تعبير عما تريده السياسة، وهوية الوكيل حالة قائمة بذاتها لا تدخل في حسابات الخدمة."},
             {"slot": 3, "title": "Privileged access",
-             "titleAr": "الوصول المتميز", "topics": ["D2.T3"],
-             "aim": "The enterprise access model in Microsoft's current vocabulary. PIM, entitlement management and access reviews as governance.",
-             "aimAr": "نموذج وصول المؤسسة بمفردات مايكروسوفت الحالية، وإدارة الهوية المتميزة والاستحقاقات ومراجعات الوصول بوصفها حوكمة."},
+             "titleAr": "الصلاحيات الحساسة", "topics": ["D2.T3"],
+             "aim": "The enterprise access model in Microsoft's current words, with PIM, entitlement management and access reviews as governance.",
+             "aimAr": "نموذج enterprise access model بمصطلحات مايكروسوفت الحالية، وPIM وإدارة الاستحقاقات ومراجعات الوصول على أنها حوكمة."},
             {"slot": 4, "title": "Regulatory compliance",
              "titleAr": "الامتثال التنظيمي", "topics": ["D2.T4"],
-             "aim": "Drill the translation step: a named obligation becomes a specific control, then evidence. Use a local instrument the room knows.",
-             "aimAr": "تمرين خطوة الترجمة، إذ يصير الالتزام المسمى ضابطا محددا ثم دليلا، باستعمال أداة تشريعية محلية تعرفها القاعة."},
+             "aim": "Practice in turning an obligation into a specific control and then into evidence, on a local regulation the room knows.",
+             "aimAr": "تمرين على تحويل الالتزام إلى ضابط محدد ثم إلى دليل، على إطار محلي يعرفه الحاضرون."},
         ],
     },
     {
@@ -101,43 +99,43 @@ AGENDA = [
         "sessions": [
             {"slot": 1, "title": "Posture management",
              "titleAr": "إدارة الوضع الأمني", "topics": ["D3.T1"],
-             "aim": "Separate Secure Score, Defender for Cloud posture and Exposure Management with one worked estate. Attack paths and initiatives.",
-             "aimAr": "الفصل بين درجة الأمان ووضع ديفندر وإدارة الانكشاف ببيئة واحدة معمولة، مع مسارات الهجوم والمبادرات."},
+             "aim": "Telling Secure Score, posture management in Defender for Cloud and Exposure Management apart on one worked example, with attack paths and initiatives.",
+             "aimAr": "التفريق بين Secure Score وإدارة الوضع الأمني في Defender for Cloud وExposure Management على بيئة واحدة، مع مسارات الهجوم والمبادرات."},
             {"slot": 2, "title": "Servers, clients, IoT and OT",
-             "titleAr": "الخوادم والعملاء وإنترنت الأشياء والتشغيل", "topics": ["D3.T2"],
-             "aim": "Baselines per platform, and Defender for IoT for OT and ICS. This is the session closest to the day job for much of the Gulf.",
-             "aimAr": "خطوط الأساس لكل منصة، وديفندر لإنترنت الأشياء للتشغيل والتحكم الصناعي، وهذه أقرب الجلسات إلى العمل اليومي لكثير من الخليج."},
+             "titleAr": "الخوادم وأجهزة المستخدمين وإنترنت الأشياء والأنظمة الصناعية", "topics": ["D3.T2"],
+             "aim": "Baselines for each platform, and Defender for IoT for OT and ICS. For many people in the Gulf this is the session closest to their daily work.",
+             "aimAr": "الإعدادات الأساسية الآمنة لكل نظام، وDefender for IoT للأنظمة الصناعية، وهي أقرب الجلسات إلى العمل اليومي لكثير من الحاضرين في الخليج العربي."},
             {"slot": 3, "title": "SaaS, PaaS, IaaS, containers and AI services",
-             "titleAr": "الخدمات والمنصات والحاويات وخدمات الذكاء الاصطناعي", "topics": ["D3.T3"],
-             "aim": "Requirements per service model. Containers and orchestration treated separately, because the exam separates them.",
-             "aimAr": "المتطلبات حسب نموذج الخدمة، والحاويات والتنسيق منفصلان لأن الاختبار يفصل بينهما."},
+             "titleAr": "SaaS وPaaS وIaaS والحاويات وخدمات الذكاء الاصطناعي", "topics": ["D3.T3"],
+             "aim": "Requirements for each service model. Containers and their orchestration are treated separately, because the exam separates them.",
+             "aimAr": "المتطلبات بحسب نوع الخدمة، والحاويات وإدارتها منفصلتان لأن الاختبار يفصل بينهما."},
             {"slot": 4, "title": "Network security and Security Service Edge",
-             "titleAr": "أمن الشبكات وحافة خدمة الأمن", "topics": ["D3.T4"],
-             "aim": "Entra Internet Access and Private Access. Say plainly that this objective replaced the older network content students may have studied.",
-             "aimAr": "الوصول عبر الإنترنت والوصول الخاص، مع التصريح بأن هذا الهدف حل محل محتوى الشبكات الأقدم الذي ربما درسه الطلبة."},
+             "titleAr": "أمن الشبكات وSecurity Service Edge", "topics": ["D3.T4"],
+             "aim": "Entra Internet Access and Entra Private Access. This objective replaced the older network content that some students may have studied.",
+             "aimAr": "Entra Internet Access وEntra Private Access، وهذا الهدف حل محل محتوى الشبكات القديم الذي ربما درسه الطلاب."},
         ],
     },
     {
         "day": 4,
         "theme": "Applications, data and exam strategy",
-        "themeAr": "التطبيقات والبيانات واستراتيجية الاختبار",
+        "themeAr": "التطبيقات والبيانات وطريقة دخول الاختبار",
         "sessions": [
             {"slot": 1, "title": "Securing Microsoft 365 and Copilot",
-             "titleAr": "تأمين مايكروسوفت ٣٦٥ وكوبايلوت", "topics": ["D4.T1"],
-             "aim": "Defender for Office 365, Defender for Cloud Apps, Intune, Purview. Copilot data controls as a distinct evaluation.",
-             "aimAr": "ديفندر للأوفيس والتطبيقات السحابية وإنتيون وبيرفيو، وضوابط بيانات كوبايلوت تقييما مستقلا."},
+             "titleAr": "تأمين Microsoft 365 وCopilot", "topics": ["D4.T1"],
+             "aim": "Defender for Office 365, Defender for Cloud Apps, Intune and Purview, then the data controls in Copilot, evaluated on their own.",
+             "aimAr": "Defender for Office 365 وDefender for Cloud Apps وIntune وPurview، ثم ضوابط البيانات في Copilot وتقييمها وحدها."},
             {"slot": 2, "title": "Application security across the lifecycle",
-             "titleAr": "أمن التطبيقات عبر دورة الحياة", "topics": ["D4.T2"],
-             "aim": "Threat modelling, lifecycle strategy, API security and WAF. Contrast workload identity against agent identity directly.",
-             "aimAr": "نمذجة التهديدات واستراتيجية دورة الحياة وأمن الواجهات وجدار التطبيقات، مع مقابلة هوية الحمل بهوية الوكيل مباشرة."},
+             "titleAr": "أمن التطبيقات في دورة حياتها", "topics": ["D4.T2"],
+             "aim": "Threat modelling, lifecycle strategy, API security and the web application firewall, then workload identity compared with agent identity.",
+             "aimAr": "نمذجة التهديدات وأمن دورة الحياة والواجهات البرمجية وجدار حماية التطبيقات، ثم المقارنة بين هوية حمل العمل وهوية الوكيل."},
             {"slot": 3, "title": "Data security, including AI workloads",
-             "titleAr": "أمن البيانات ومنه أحمال الذكاء الاصطناعي", "topics": ["D4.T3"],
-             "aim": "Classification before controls. Encryption, Key Vault, the Azure data platforms, and data used by AI.",
-             "aimAr": "التصنيف قبل الضوابط، ثم التعمية وخزنة المفاتيح ومنصات البيانات والبيانات التي يستهلكها الذكاء الاصطناعي."},
+             "titleAr": "أمن البيانات وتطبيقات الذكاء الاصطناعي", "topics": ["D4.T3"],
+             "aim": "Classification before controls, then encryption, Key Vault, the Azure data platforms and the data that AI uses.",
+             "aimAr": "التصنيف قبل الضوابط، ثم التشفير وKey Vault ومنصات البيانات في Azure والبيانات التي يستعملها الذكاء الاصطناعي."},
             {"slot": 4, "title": "Case studies and exam strategy",
-             "titleAr": "دراسات الحالة واستراتيجية الاختبار", "topics": [],
-             "aim": "Two timed case studies. Teach the elimination method for scenario questions and the pass mark arithmetic.",
-             "aimAr": "دراستا حالة موقوتتان، وتدريس أسلوب الاستبعاد لأسئلة السيناريو وحساب درجة النجاح."},
+             "titleAr": "دراسات الحالة وطريقة دخول الاختبار", "topics": [],
+             "aim": "Two timed case studies, then how to eliminate options in scenario questions and how the pass mark works.",
+             "aimAr": "حالتان بوقت محدد، ثم طريقة استبعاد الخيارات في الأسئلة المبنية على موقف وكيف تحسب درجة النجاح."},
         ],
     },
 ]
