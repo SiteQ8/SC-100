@@ -18,8 +18,8 @@ COURSE = {
     "titleAr": "مهندس الأمن السيبراني من مايكروسوفت",
     "days": 4,
     "delivery": "Instructor led",
-    "audience": "Security professionals who hold SC-200, SC-300 or AZ-500 and work on design.",
-    "audienceAr": "العاملون في الأمن ممن يحملون SC-200 أو SC-300 أو AZ-500 وعملهم التصميم لا الإعداد.",
+    "audience": "Security professionals who hold SC-200, SC-300 or SC-500 and work on design.",
+    "audienceAr": "العاملون في الأمن ممن يحملون SC-200 أو SC-300 أو SC-500 وعملهم التصميم لا الإعداد.",
 }
 
 # Every course given, oldest first. The build checks that each one spans the four
@@ -80,8 +80,8 @@ AGENDA = [
              "aimAr": "ما الذي يجيب عنه Sentinel وما الذي يجيب عنه Defender XDR، ثم قياس التغطية على مصفوفات Enterprise وMobile وICS."},
             {"slot": 2, "title": "Identity and access, including agent identity",
              "titleAr": "الهوية والوصول وهوية الوكيل", "topics": ["D2.T2"],
-             "aim": "Conditional access as a statement of what the policy wants, and agent identity as a case of its own, apart from service principals.",
-             "aimAr": "الوصول المشروط تعبير عما تريده السياسة، وهوية الوكيل حالة قائمة بذاتها لا تدخل في حسابات الخدمة."},
+             "aim": "Conditional access as a statement of what the policy wants, and agent identity as a case of its own, built on the service principal and governed apart from it.",
+             "aimAr": "الوصول المشروط تعبير عما تريده السياسة، وهوية الوكيل حالة قائمة بذاتها، مبنية على حساب الخدمة ولها حوكمتها."},
             {"slot": 3, "title": "Privileged access",
              "titleAr": "الصلاحيات الحساسة", "topics": ["D2.T3"],
              "aim": "The enterprise access model in Microsoft's current words, with PIM, entitlement management and access reviews as governance.",

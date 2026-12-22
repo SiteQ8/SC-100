@@ -5,17 +5,18 @@
     "titleAr": "مهندس الأمن السيبراني من مايكروسوفت",
     "days": 4,
     "delivery": "Instructor led",
-    "audience": "Security professionals who hold SC-200, SC-300 or AZ-500 and work on design.",
-    "audienceAr": "العاملون في الأمن ممن يحملون SC-200 أو SC-300 أو AZ-500 وعملهم التصميم لا الإعداد."
+    "audience": "Security professionals who hold SC-200, SC-300 or SC-500 and work on design.",
+    "audienceAr": "العاملون في الأمن ممن يحملون SC-200 أو SC-300 أو SC-500 وعملهم التصميم لا الإعداد."
   },
   "source": {
     "title": "Study guide for Exam SC-100: Microsoft Cybersecurity Architect",
     "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-100",
     "skills_measured_as_of": "2026-10-21",
-    "checked": "2026-10-30",
+    "checked": "2026-12-22",
+    "next_revision": "2027-01-19",
     "pass_score": 700,
-    "prerequisite": "An active SC-200, SC-300 or AZ-500 certification is required for the Expert credential.",
-    "prerequisiteAr": "تلزم لشهادة الخبير شهادة سارية من SC-200 أو SC-300 أو AZ-500."
+    "prerequisite": "The Expert credential also needs an active SC-200, SC-300 or SC-500 certification. AZ-500, which older material names, was retired on 31 August 2026.",
+    "prerequisiteAr": "تلزم لشهادة الخبير أيضا شهادة سارية من SC-200 أو SC-300 أو SC-500، أما AZ-500 التي تذكرها المواد الأقدم فقد أوقفتها مايكروسوفت في 31 أغسطس 2026."
   },
   "built": "2026-12-22",
   "cohorts": [
@@ -115,8 +116,14 @@
             {
               "label": "AI against the cloud benchmark",
               "labelAr": "الذكاء الاصطناعي ومعيار أمن السحابة",
-              "why": "Designing AI solutions that follow MCSB, which ties the new subject to a benchmark students already know.",
-              "whyAr": "تصميم حلول الذكاء الاصطناعي بما يوافق معيار MCSB، فيرتبط الموضوع الجديد بمعيار يعرفه الطالب."
+              "why": "Designing AI solutions that follow MCSB. Version 2 of the benchmark, still in preview, has a domain of its own for AI with seven controls.",
+              "whyAr": "تصميم حلول الذكاء الاصطناعي بما يوافق معيار MCSB، وفي نسخته الثانية التي ما زالت تجريبية محور خاص بالذكاء الاصطناعي فيه سبعة ضوابط."
+            },
+            {
+              "label": "The Zero Trust adoption framework",
+              "labelAr": "إطار تبني انعدام الثقة",
+              "why": "It took the place of the Rapid Modernization Plan (RaMP) in this objective. The framework starts from a business goal, such as meeting a regulation, and takes it through the stages of adoption.",
+              "whyAr": "حل في هذا الهدف محل خطة التحديث السريع (RaMP)، ويبدأ الإطار من هدف للمؤسسة مثل تلبية متطلب تنظيمي ثم يمضي به في مراحل التبني."
             }
           ]
         },
@@ -168,28 +175,15 @@
             "SOAR as security orchestration, automation and response, with incident workflows, threat hunting and incident management",
             "Detection coverage measured against ATT&CK Enterprise, Mobile and ICS matrices"
           ],
-          "trap": "The ICS and Mobile matrices are named in the objective. A course that stops at the Enterprise matrix leaves a gap, and the exam has widened it on purpose.",
-          "trapAr": "مصفوفتا ICS وMobile مذكورتان بالاسم، والمقرر الذي يقف عند مصفوفة Enterprise يترك فجوة وسعها الاختبار عن قصد.",
+          "trap": "The ICS and Mobile matrices are named in the objective. A course that stops at the Enterprise matrix leaves a gap, because the exam names all three.",
+          "trapAr": "مصفوفتا ICS وMobile مذكورتان بالاسم في الهدف، فالمقرر الذي يقف عند مصفوفة Enterprise يترك فجوة.",
           "taught": [
             {
               "day": 2,
               "slot": 1
             }
           ],
-          "changed": [
-            {
-              "label": "Purview Audit",
-              "labelAr": "التدقيق في Purview",
-              "why": "Now named in the objective on centralised logging and auditing.",
-              "whyAr": "صار مذكورا بالاسم في هدف السجلات والتدقيق المركزيين."
-            },
-            {
-              "label": "ATT&CK beyond Enterprise",
-              "labelAr": "ATT&CK خارج مصفوفة Enterprise",
-              "why": "Detection coverage is measured against the Mobile and ICS matrices as well as Enterprise.",
-              "whyAr": "تقاس تغطية الكشف على مصفوفتي Mobile وICS أيضا، ولا تكفي مصفوفة Enterprise وحدها."
-            }
-          ]
+          "changed": []
         },
         {
           "id": "D2.T2",
@@ -204,8 +198,8 @@
             "Checking that conditional access policies match the Zero Trust strategy",
             "Hardening AD DS, and managing secrets, keys and certificates"
           ],
-          "trap": "Agent identity is new, and it is neither a user identity nor a workload identity. Study it on its own, because anyone who treats it as a service principal gets the answer wrong.",
-          "trapAr": "هوية الوكيل جديدة وليست كهوية المستخدم ولا كهوية حمل العمل، فادرسها وحدها، لأن من يعاملها معاملة حسابات الخدمة (service principals) يخطئ الجواب.",
+          "trap": "Agent identity is new. It is built on the service principal but is an object of its own, with a blueprint, a sponsor and its own entries in the logs. Microsoft advises against an ordinary service principal or a user account for an agent, so do not choose one of those.",
+          "trapAr": "هوية الوكيل جديدة، وهي مبنية على حساب الخدمة (service principal) لكنها كائن قائم بذاته له مخطط (blueprint) ومسؤول عنه (sponsor) وقيود خاصة في السجلات، ولا تنصح مايكروسوفت بحساب خدمة عادي ولا بحساب مستخدم للوكيل، فلا تختر أحدهما.",
           "taught": [
             {
               "day": 2,
@@ -230,11 +224,11 @@
             "PIM, entitlement management and access reviews as parts of governance",
             "AD DS security and its resilience to the common attack paths",
             "Administering cloud tenants securely across SaaS and multicloud",
-            "Cloud infrastructure entitlement management",
+            "Cloud infrastructure entitlement management, which is now part of Defender for Cloud",
             "Secure workstations for privileged access, including remote"
           ],
-          "trap": "In Microsoft's language the enterprise access model has replaced the old tier model. If you think in tiers, you will not find your words among the answers.",
-          "trapAr": "حل نموذج enterprise access model محل نموذج الطبقات القديم في لغة مايكروسوفت، فمن يفكر بمصطلحات الطبقات لن يجدها في خيارات الإجابة.",
+          "trap": "The enterprise access model grew out of the old tier model and speaks of planes: control, management, and data and workload. If you think in tiers, translate first. Tier 0 became the control plane.",
+          "trapAr": "نما نموذج enterprise access model من نموذج الطبقات القديم، وصار يتكلم عن control plane وmanagement plane وdata/workload plane، فإن كنت تفكر بالطبقات فترجمها أولا، فالطبقة Tier 0 صارت control plane.",
           "taught": [
             {
               "day": 2,
@@ -286,22 +280,15 @@
             "Defender External Attack Surface Management",
             "Security Exposure Management: attack paths, attack surface reduction, insights and initiatives"
           ],
-          "trap": "Students merge three different things into one: Secure Score, posture management in Defender for Cloud, and Exposure Management. Separate them early with a worked example.",
-          "trapAr": "ثلاثة أشياء مختلفة يجمعها الطلاب في واحد: Secure Score وإدارة الوضع الأمني في Defender for Cloud وExposure Management، ففرق بينها مبكرا بمثال تعمل عليه.",
+          "trap": "Students merge three different things into one: Secure Score, posture management in Defender for Cloud, and Exposure Management, which now shows the findings of the other two in one place. Separate them early with a worked example.",
+          "trapAr": "ثلاثة أشياء مختلفة يجمعها الطلاب في واحد: Secure Score وإدارة الوضع الأمني في Defender for Cloud وExposure Management الذي صار يعرض نتائج الاثنين الآخرين في مكان واحد، ففرق بينها مبكرا بمثال تعمل عليه.",
           "taught": [
             {
               "day": 3,
               "slot": 1
             }
           ],
-          "changed": [
-            {
-              "label": "Security Exposure Management",
-              "labelAr": "إدارة التعرض للمخاطر (Security Exposure Management)",
-              "why": "Attack paths, attack surface reduction and initiatives. It is a different thing from Secure Score and from posture management in Defender for Cloud.",
-              "whyAr": "مسارات الهجوم وتقليل سطح الهجوم والمبادرات، وهي غير Secure Score وغير إدارة الوضع الأمني في Defender for Cloud."
-            }
-          ]
+          "changed": []
         },
         {
           "id": "D3.T2",
@@ -323,14 +310,7 @@
               "slot": 2
             }
           ],
-          "changed": [
-            {
-              "label": "Windows LAPS",
-              "labelAr": "Windows LAPS",
-              "why": "Named among the endpoint solutions you are asked to evaluate.",
-              "whyAr": "مذكور بالاسم فيما يطلب تقييمه من حلول نقاط النهاية."
-            }
-          ]
+          "changed": []
         },
         {
           "id": "D3.T3",
@@ -340,7 +320,7 @@
             "Baselines per service model",
             "IoT workloads and web workloads",
             "Containers and container orchestration as separate requirements",
-            "Azure AI services security"
+            "Azure AI services security. Microsoft now calls these services Foundry Tools"
           ],
           "trap": "Containers and their orchestration are listed separately on purpose. Expect a question whose answer is in the orchestration layer and not in the image.",
           "trapAr": "ذكرت الحاويات وإدارتها منفصلتين عن قصد، فتوقع سؤالا جوابه في طبقة إدارة الحاويات لا في صورة الحاوية.",
@@ -350,14 +330,7 @@
               "slot": 3
             }
           ],
-          "changed": [
-            {
-              "label": "Azure AI services security",
-              "labelAr": "أمن خدمات الذكاء الاصطناعي في Azure",
-              "why": "AI services are now part of the objective on SaaS, PaaS and IaaS requirements.",
-              "whyAr": "دخلت خدمات الذكاء الاصطناعي في هدف متطلبات SaaS وPaaS وIaaS."
-            }
-          ]
+          "changed": []
         },
         {
           "id": "D3.T4",
@@ -377,14 +350,7 @@
               "slot": 4
             }
           ],
-          "changed": [
-            {
-              "label": "Security Service Edge",
-              "labelAr": "Security Service Edge",
-              "why": "Entra Internet Access and Entra Private Access, including cross tenant access. They replaced the older general network objectives.",
-              "whyAr": "تشمل Entra Internet Access وEntra Private Access، ومنها الوصول بين المستأجرين، وقد حلت محل أهداف الشبكات العامة القديمة."
-            }
-          ]
+          "changed": []
         }
       ]
     },
@@ -407,8 +373,8 @@
             "Purview for securing data inside Microsoft 365",
             "Data security and compliance controls in Microsoft 365 Copilot"
           ],
-          "trap": "The Copilot controls are new. Students assume that the labels they already have in Purview cover them, and stop there.",
-          "trapAr": "ضوابط Copilot جديدة، ويظن الطلاب أن التصنيف الموجود في Purview يغطيها فيقفون عنده.",
+          "trap": "Students assume that the labels they already have in Purview cover Copilot, and stop there. The objective asks you to evaluate the controls in Copilot itself.",
+          "trapAr": "يظن الطلاب أن التصنيف الموجود في Purview يغطي Copilot فيقفون عنده، والهدف يطلب تقييم الضوابط داخل Copilot نفسه.",
           "taught": [
             {
               "day": 4,
@@ -417,10 +383,10 @@
           ],
           "changed": [
             {
-              "label": "Copilot data controls",
-              "labelAr": "ضوابط البيانات في Copilot",
-              "why": "Evaluating the data security and compliance controls in Microsoft 365 Copilot. The objective was renamed in the October 2026 revision, so material that says Copilot for Microsoft 365 is older than that.",
-              "whyAr": "تقييم ضوابط أمن البيانات والامتثال في Microsoft 365 Copilot، وقد تغير اسم الهدف في تنقيح أكتوبر 2026، فالمادة التي تكتب Copilot for Microsoft 365 أقدم منه."
+              "label": "Copilot under a new name",
+              "labelAr": "Copilot باسم جديد",
+              "why": "The objective on the data security and compliance controls in Copilot is older. In the October revision its product became Microsoft 365 Copilot, so material that says Copilot for Microsoft 365 was written before that.",
+              "whyAr": "هدف تقييم ضوابط أمن البيانات والامتثال في Copilot أقدم من ذلك، لكن اسم المنتج فيه صار Microsoft 365 Copilot في تنقيح أكتوبر، فالمادة التي تكتب Copilot for Microsoft 365 كتبت قبله."
             }
           ]
         },
@@ -499,8 +465,15 @@
       "label": "AI against the cloud benchmark",
       "labelAr": "الذكاء الاصطناعي ومعيار أمن السحابة",
       "topic": "D1.T2",
-      "why": "Designing AI solutions that follow MCSB, which ties the new subject to a benchmark students already know.",
-      "whyAr": "تصميم حلول الذكاء الاصطناعي بما يوافق معيار MCSB، فيرتبط الموضوع الجديد بمعيار يعرفه الطالب."
+      "why": "Designing AI solutions that follow MCSB. Version 2 of the benchmark, still in preview, has a domain of its own for AI with seven controls.",
+      "whyAr": "تصميم حلول الذكاء الاصطناعي بما يوافق معيار MCSB، وفي نسخته الثانية التي ما زالت تجريبية محور خاص بالذكاء الاصطناعي فيه سبعة ضوابط."
+    },
+    {
+      "label": "The Zero Trust adoption framework",
+      "labelAr": "إطار تبني انعدام الثقة",
+      "topic": "D1.T2",
+      "why": "It took the place of the Rapid Modernization Plan (RaMP) in this objective. The framework starts from a business goal, such as meeting a regulation, and takes it through the stages of adoption.",
+      "whyAr": "حل في هذا الهدف محل خطة التحديث السريع (RaMP)، ويبدأ الإطار من هدف للمؤسسة مثل تلبية متطلب تنظيمي ثم يمضي به في مراحل التبني."
     },
     {
       "label": "Data in AI workloads",
@@ -510,53 +483,11 @@
       "whyAr": "أمن البيانات التي تستعملها تطبيقات الذكاء الاصطناعي، وهو غير أمن البيانات المخزنة والمنقولة."
     },
     {
-      "label": "Copilot data controls",
-      "labelAr": "ضوابط البيانات في Copilot",
+      "label": "Copilot under a new name",
+      "labelAr": "Copilot باسم جديد",
       "topic": "D4.T1",
-      "why": "Evaluating the data security and compliance controls in Microsoft 365 Copilot. The objective was renamed in the October 2026 revision, so material that says Copilot for Microsoft 365 is older than that.",
-      "whyAr": "تقييم ضوابط أمن البيانات والامتثال في Microsoft 365 Copilot، وقد تغير اسم الهدف في تنقيح أكتوبر 2026، فالمادة التي تكتب Copilot for Microsoft 365 أقدم منه."
-    },
-    {
-      "label": "Azure AI services security",
-      "labelAr": "أمن خدمات الذكاء الاصطناعي في Azure",
-      "topic": "D3.T3",
-      "why": "AI services are now part of the objective on SaaS, PaaS and IaaS requirements.",
-      "whyAr": "دخلت خدمات الذكاء الاصطناعي في هدف متطلبات SaaS وPaaS وIaaS."
-    },
-    {
-      "label": "Security Exposure Management",
-      "labelAr": "إدارة التعرض للمخاطر (Security Exposure Management)",
-      "topic": "D3.T1",
-      "why": "Attack paths, attack surface reduction and initiatives. It is a different thing from Secure Score and from posture management in Defender for Cloud.",
-      "whyAr": "مسارات الهجوم وتقليل سطح الهجوم والمبادرات، وهي غير Secure Score وغير إدارة الوضع الأمني في Defender for Cloud."
-    },
-    {
-      "label": "Security Service Edge",
-      "labelAr": "Security Service Edge",
-      "topic": "D3.T4",
-      "why": "Entra Internet Access and Entra Private Access, including cross tenant access. They replaced the older general network objectives.",
-      "whyAr": "تشمل Entra Internet Access وEntra Private Access، ومنها الوصول بين المستأجرين، وقد حلت محل أهداف الشبكات العامة القديمة."
-    },
-    {
-      "label": "Purview Audit",
-      "labelAr": "التدقيق في Purview",
-      "topic": "D2.T1",
-      "why": "Now named in the objective on centralised logging and auditing.",
-      "whyAr": "صار مذكورا بالاسم في هدف السجلات والتدقيق المركزيين."
-    },
-    {
-      "label": "ATT&CK beyond Enterprise",
-      "labelAr": "ATT&CK خارج مصفوفة Enterprise",
-      "topic": "D2.T1",
-      "why": "Detection coverage is measured against the Mobile and ICS matrices as well as Enterprise.",
-      "whyAr": "تقاس تغطية الكشف على مصفوفتي Mobile وICS أيضا، ولا تكفي مصفوفة Enterprise وحدها."
-    },
-    {
-      "label": "Windows LAPS",
-      "labelAr": "Windows LAPS",
-      "topic": "D3.T2",
-      "why": "Named among the endpoint solutions you are asked to evaluate.",
-      "whyAr": "مذكور بالاسم فيما يطلب تقييمه من حلول نقاط النهاية."
+      "why": "The objective on the data security and compliance controls in Copilot is older. In the October revision its product became Microsoft 365 Copilot, so material that says Copilot for Microsoft 365 was written before that.",
+      "whyAr": "هدف تقييم ضوابط أمن البيانات والامتثال في Copilot أقدم من ذلك، لكن اسم المنتج فيه صار Microsoft 365 Copilot في تنقيح أكتوبر، فالمادة التي تكتب Copilot for Microsoft 365 كتبت قبله."
     }
   ],
   "agenda": [
@@ -627,8 +558,8 @@
           "topics": [
             "D2.T2"
           ],
-          "aim": "Conditional access as a statement of what the policy wants, and agent identity as a case of its own, apart from service principals.",
-          "aimAr": "الوصول المشروط تعبير عما تريده السياسة، وهوية الوكيل حالة قائمة بذاتها لا تدخل في حسابات الخدمة."
+          "aim": "Conditional access as a statement of what the policy wants, and agent identity as a case of its own, built on the service principal and governed apart from it.",
+          "aimAr": "الوصول المشروط تعبير عما تريده السياسة، وهوية الوكيل حالة قائمة بذاتها، مبنية على حساب الخدمة ولها حوكمتها."
         },
         {
           "slot": 3,
@@ -780,6 +711,14 @@
     },
     {
       "topic": "D1.T2",
+      "url": "https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-artificial-intelligence-security",
+      "requested": "https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-artificial-intelligence-security",
+      "state": "ok",
+      "status": 200,
+      "title": "Artificial intelligence security in the benchmark"
+    },
+    {
+      "topic": "D1.T2",
       "url": "https://learn.microsoft.com/en-us/security/zero-trust/",
       "requested": "https://learn.microsoft.com/en-us/security/zero-trust/",
       "state": "ok",
@@ -825,6 +764,14 @@
       "state": "ok",
       "status": 200,
       "title": "Security in the Cloud Adoption Framework"
+    },
+    {
+      "topic": "D1.T3",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/ai/secure",
+      "requested": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/ai/secure",
+      "state": "ok",
+      "status": 200,
+      "title": "AI security in the Cloud Adoption Framework"
     },
     {
       "topic": "D2.T1",
@@ -883,12 +830,28 @@
       "title": "Continuous access evaluation"
     },
     {
+      "topic": "D2.T2",
+      "url": "https://learn.microsoft.com/en-us/entra/agent-id/what-are-agent-identities",
+      "requested": "https://learn.microsoft.com/en-us/entra/agent-id/what-are-agent-identities",
+      "state": "ok",
+      "status": 200,
+      "title": "Agent identities in Microsoft Entra Agent ID"
+    },
+    {
       "topic": "D2.T3",
       "url": "https://learn.microsoft.com/en-us/security/privileged-access-workstations/overview",
       "requested": "https://learn.microsoft.com/en-us/security/privileged-access-workstations/overview",
       "state": "ok",
       "status": 200,
       "title": "Securing privileged access"
+    },
+    {
+      "topic": "D2.T3",
+      "url": "https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model",
+      "requested": "https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model",
+      "state": "ok",
+      "status": 200,
+      "title": "Enterprise access model"
     },
     {
       "topic": "D2.T3",
@@ -908,11 +871,11 @@
     },
     {
       "topic": "D2.T3",
-      "url": "https://learn.microsoft.com/en-us/previous-versions/entra/permissions-management/",
-      "requested": "https://learn.microsoft.com/en-us/entra/permissions-management/",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/permissions-management",
+      "requested": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/permissions-management",
       "state": "ok",
       "status": 200,
-      "title": "Permissions Management (previous version)"
+      "title": "Cloud infrastructure entitlement management in Defender for Cloud"
     },
     {
       "topic": "D2.T4",
@@ -980,8 +943,8 @@
     },
     {
       "topic": "D3.T2",
-      "url": "https://learn.microsoft.com/en-us/defender-for-iot/",
-      "requested": "https://learn.microsoft.com/en-us/defender-for-iot/",
+      "url": "https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/overview",
+      "requested": "https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/overview",
       "state": "ok",
       "status": 200,
       "title": "Microsoft Defender for IoT"
@@ -1016,7 +979,7 @@
       "requested": "https://learn.microsoft.com/en-us/azure/ai-services/security-features",
       "state": "ok",
       "status": 200,
-      "title": "Security in Azure AI services"
+      "title": "Security for Foundry Tools, formerly Azure AI services"
     },
     {
       "topic": "D3.T4",
@@ -1064,7 +1027,7 @@
       "requested": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy",
       "state": "ok",
       "status": 200,
-      "title": "Data and privacy in Microsoft 365 Copilot"
+      "title": "Data, privacy and security for Microsoft Copilot"
     },
     {
       "topic": "D4.T2",
@@ -1104,7 +1067,7 @@
       "requested": "https://learn.microsoft.com/en-us/purview/data-classification-overview",
       "state": "ok",
       "status": 200,
-      "title": "Data classification in Purview"
+      "title": "Microsoft Purview classifiers"
     },
     {
       "topic": "D4.T3",
@@ -1135,8 +1098,8 @@
     "domains": 4,
     "topics": 14,
     "sessions": 16,
-    "resources": 48,
-    "new_items": 11,
+    "resources": 52,
+    "new_items": 6,
     "cohorts": 1
   }
 }

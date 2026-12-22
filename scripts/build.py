@@ -27,8 +27,8 @@ from webcheck import check_all  # noqa: E402
 OUT = ROOT / "data" / "course.json"
 LINKS = ROOT / "data" / "links.txt"
 
-# Microsoft revised SC-100 twice in 2026, in July and again in October, so a
-# quarter is the longest the blueprint can go unread before the build stops.
+# Microsoft revises SC-100 more than once a year, so a quarter is the longest the
+# blueprint can go unread before the build stops.
 STALE_WARN_DAYS = 45
 STALE_AFTER_DAYS = 90
 
@@ -185,10 +185,13 @@ def main():
         print(f"  {SOURCE['url']}", file=sys.stderr)
         print("Read it again, update skills_measured_as_of and checked in data/objectives.py,",
               file=sys.stderr)
-        print("then rebuild. Microsoft revises it without notice.", file=sys.stderr)
+        print("then rebuild.", file=sys.stderr)
         sys.exit(1)
     if stale > STALE_WARN_DAYS:
         print(f"  the blueprint was last read {stale} days ago, read it again soon")
+    due = SOURCE.get("next_revision", "")
+    if SOURCE["checked"] < due <= date.today().isoformat():
+        print(f"  Microsoft announced a revision for {due}, read the study guide again")
 
     course = assemble(resources, date.today().isoformat())
     OUT.write_text(json.dumps(course, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

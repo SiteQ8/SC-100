@@ -12,14 +12,20 @@ SOURCE = {
     "title": "Study guide for Exam SC-100: Microsoft Cybersecurity Architect",
     "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-100",
     "skills_measured_as_of": "2026-10-21",
-    "checked": "2026-10-30",
+    "checked": "2026-12-22",
+    "next_revision": "2027-01-19",
     "pass_score": 700,
-    "prerequisite": "An active SC-200, SC-300 or AZ-500 certification is required for the Expert credential.",
-    "prerequisiteAr": "تلزم لشهادة الخبير شهادة سارية من SC-200 أو SC-300 أو AZ-500.",
+    "prerequisite": "The Expert credential also needs an active SC-200, SC-300 or SC-500 certification. AZ-500, which older material names, was retired on 31 August 2026.",
+    "prerequisiteAr": "تلزم لشهادة الخبير أيضا شهادة سارية من SC-200 أو SC-300 أو SC-500، أما AZ-500 التي تذكرها المواد الأقدم فقد أوقفتها مايكروسوفت في 31 أغسطس 2026.",
 }
 
-# What entered or grew in the 2026 revisions. Material written before them is out
-# of date exactly here, so the page marks these.
+# What entered the exam in 2026, or took a new name in it. Each was looked for in
+# two older copies of the objectives and is in neither:
+#   from 22 July 2024   https://charbelnemnom.com/sc-100-microsoft-cybersecurity-architect-expert/
+#   from 27 April 2026  https://aguidetocloud-revamp.pages.dev/cert-tracker/sc-100/
+# Both copies already name Windows LAPS, Purview Audit, the ATT&CK matrices for
+# Mobile and ICS, Security Exposure Management, Security Service Edge and Azure AI
+# services security, so those are not news.
 NEW_IN_2026 = [
     ("Agent identity", "هوية الوكيل", "D2.T2",
      "Entra Agent ID gives software agents identities of their own, under conditional access. No older course covers it, and it is the change most likely to turn up in a scenario question.",
@@ -28,32 +34,17 @@ NEW_IN_2026 = [
      "It is now an objective of its own in the strategy domain. Expect to be asked to justify an adoption approach.",
      "صار هدفا قائما بذاته في محور الاستراتيجية، فتوقع أن يطلب منك تبرير طريقة التبني لا وصف منتج."),
     ("AI against the cloud benchmark", "الذكاء الاصطناعي ومعيار أمن السحابة", "D1.T2",
-     "Designing AI solutions that follow MCSB, which ties the new subject to a benchmark students already know.",
-     "تصميم حلول الذكاء الاصطناعي بما يوافق معيار MCSB، فيرتبط الموضوع الجديد بمعيار يعرفه الطالب."),
+     "Designing AI solutions that follow MCSB. Version 2 of the benchmark, still in preview, has a domain of its own for AI with seven controls.",
+     "تصميم حلول الذكاء الاصطناعي بما يوافق معيار MCSB، وفي نسخته الثانية التي ما زالت تجريبية محور خاص بالذكاء الاصطناعي فيه سبعة ضوابط."),
+    ("The Zero Trust adoption framework", "إطار تبني انعدام الثقة", "D1.T2",
+     "It took the place of the Rapid Modernization Plan (RaMP) in this objective. The framework starts from a business goal, such as meeting a regulation, and takes it through the stages of adoption.",
+     "حل في هذا الهدف محل خطة التحديث السريع (RaMP)، ويبدأ الإطار من هدف للمؤسسة مثل تلبية متطلب تنظيمي ثم يمضي به في مراحل التبني."),
     ("Data in AI workloads", "بيانات تطبيقات الذكاء الاصطناعي", "D4.T3",
      "Securing the data that AI workloads use. It is listed apart from data at rest and in transit.",
      "أمن البيانات التي تستعملها تطبيقات الذكاء الاصطناعي، وهو غير أمن البيانات المخزنة والمنقولة."),
-    ("Copilot data controls", "ضوابط البيانات في Copilot", "D4.T1",
-     "Evaluating the data security and compliance controls in Microsoft 365 Copilot. The objective was renamed in the October 2026 revision, so material that says Copilot for Microsoft 365 is older than that.",
-     "تقييم ضوابط أمن البيانات والامتثال في Microsoft 365 Copilot، وقد تغير اسم الهدف في تنقيح أكتوبر 2026، فالمادة التي تكتب Copilot for Microsoft 365 أقدم منه."),
-    ("Azure AI services security", "أمن خدمات الذكاء الاصطناعي في Azure", "D3.T3",
-     "AI services are now part of the objective on SaaS, PaaS and IaaS requirements.",
-     "دخلت خدمات الذكاء الاصطناعي في هدف متطلبات SaaS وPaaS وIaaS."),
-    ("Security Exposure Management", "إدارة التعرض للمخاطر (Security Exposure Management)", "D3.T1",
-     "Attack paths, attack surface reduction and initiatives. It is a different thing from Secure Score and from posture management in Defender for Cloud.",
-     "مسارات الهجوم وتقليل سطح الهجوم والمبادرات، وهي غير Secure Score وغير إدارة الوضع الأمني في Defender for Cloud."),
-    ("Security Service Edge", "Security Service Edge", "D3.T4",
-     "Entra Internet Access and Entra Private Access, including cross tenant access. They replaced the older general network objectives.",
-     "تشمل Entra Internet Access وEntra Private Access، ومنها الوصول بين المستأجرين، وقد حلت محل أهداف الشبكات العامة القديمة."),
-    ("Purview Audit", "التدقيق في Purview", "D2.T1",
-     "Now named in the objective on centralised logging and auditing.",
-     "صار مذكورا بالاسم في هدف السجلات والتدقيق المركزيين."),
-    ("ATT&CK beyond Enterprise", "ATT&CK خارج مصفوفة Enterprise", "D2.T1",
-     "Detection coverage is measured against the Mobile and ICS matrices as well as Enterprise.",
-     "تقاس تغطية الكشف على مصفوفتي Mobile وICS أيضا، ولا تكفي مصفوفة Enterprise وحدها."),
-    ("Windows LAPS", "Windows LAPS", "D3.T2",
-     "Named among the endpoint solutions you are asked to evaluate.",
-     "مذكور بالاسم فيما يطلب تقييمه من حلول نقاط النهاية."),
+    ("Copilot under a new name", "Copilot باسم جديد", "D4.T1",
+     "The objective on the data security and compliance controls in Copilot is older. In the October revision its product became Microsoft 365 Copilot, so material that says Copilot for Microsoft 365 was written before that.",
+     "هدف تقييم ضوابط أمن البيانات والامتثال في Copilot أقدم من ذلك، لكن اسم المنتج فيه صار Microsoft 365 Copilot في تنقيح أكتوبر، فالمادة التي تكتب Copilot for Microsoft 365 كتبت قبله."),
 ]
 
 DOMAINS = [
@@ -125,8 +116,8 @@ DOMAINS = [
                     "SOAR as security orchestration, automation and response, with incident workflows, threat hunting and incident management",
                     "Detection coverage measured against ATT&CK Enterprise, Mobile and ICS matrices",
                 ],
-                "trap": "The ICS and Mobile matrices are named in the objective. A course that stops at the Enterprise matrix leaves a gap, and the exam has widened it on purpose.",
-                "trapAr": "مصفوفتا ICS وMobile مذكورتان بالاسم، والمقرر الذي يقف عند مصفوفة Enterprise يترك فجوة وسعها الاختبار عن قصد.",
+                "trap": "The ICS and Mobile matrices are named in the objective. A course that stops at the Enterprise matrix leaves a gap, because the exam names all three.",
+                "trapAr": "مصفوفتا ICS وMobile مذكورتان بالاسم في الهدف، فالمقرر الذي يقف عند مصفوفة Enterprise يترك فجوة.",
             },
             {
                 "id": "D2.T2",
@@ -141,8 +132,8 @@ DOMAINS = [
                     "Checking that conditional access policies match the Zero Trust strategy",
                     "Hardening AD DS, and managing secrets, keys and certificates",
                 ],
-                "trap": "Agent identity is new, and it is neither a user identity nor a workload identity. Study it on its own, because anyone who treats it as a service principal gets the answer wrong.",
-                "trapAr": "هوية الوكيل جديدة وليست كهوية المستخدم ولا كهوية حمل العمل، فادرسها وحدها، لأن من يعاملها معاملة حسابات الخدمة (service principals) يخطئ الجواب.",
+                "trap": "Agent identity is new. It is built on the service principal but is an object of its own, with a blueprint, a sponsor and its own entries in the logs. Microsoft advises against an ordinary service principal or a user account for an agent, so do not choose one of those.",
+                "trapAr": "هوية الوكيل جديدة، وهي مبنية على حساب الخدمة (service principal) لكنها كائن قائم بذاته له مخطط (blueprint) ومسؤول عنه (sponsor) وقيود خاصة في السجلات، ولا تنصح مايكروسوفت بحساب خدمة عادي ولا بحساب مستخدم للوكيل، فلا تختر أحدهما.",
             },
             {
                 "id": "D2.T3",
@@ -153,11 +144,11 @@ DOMAINS = [
                     "PIM, entitlement management and access reviews as parts of governance",
                     "AD DS security and its resilience to the common attack paths",
                     "Administering cloud tenants securely across SaaS and multicloud",
-                    "Cloud infrastructure entitlement management",
+                    "Cloud infrastructure entitlement management, which is now part of Defender for Cloud",
                     "Secure workstations for privileged access, including remote",
                 ],
-                "trap": "In Microsoft's language the enterprise access model has replaced the old tier model. If you think in tiers, you will not find your words among the answers.",
-                "trapAr": "حل نموذج enterprise access model محل نموذج الطبقات القديم في لغة مايكروسوفت، فمن يفكر بمصطلحات الطبقات لن يجدها في خيارات الإجابة.",
+                "trap": "The enterprise access model grew out of the old tier model and speaks of planes: control, management, and data and workload. If you think in tiers, translate first. Tier 0 became the control plane.",
+                "trapAr": "نما نموذج enterprise access model من نموذج الطبقات القديم، وصار يتكلم عن control plane وmanagement plane وdata/workload plane، فإن كنت تفكر بالطبقات فترجمها أولا، فالطبقة Tier 0 صارت control plane.",
             },
             {
                 "id": "D2.T4",
@@ -195,8 +186,8 @@ DOMAINS = [
                     "Defender External Attack Surface Management",
                     "Security Exposure Management: attack paths, attack surface reduction, insights and initiatives",
                 ],
-                "trap": "Students merge three different things into one: Secure Score, posture management in Defender for Cloud, and Exposure Management. Separate them early with a worked example.",
-                "trapAr": "ثلاثة أشياء مختلفة يجمعها الطلاب في واحد: Secure Score وإدارة الوضع الأمني في Defender for Cloud وExposure Management، ففرق بينها مبكرا بمثال تعمل عليه.",
+                "trap": "Students merge three different things into one: Secure Score, posture management in Defender for Cloud, and Exposure Management, which now shows the findings of the other two in one place. Separate them early with a worked example.",
+                "trapAr": "ثلاثة أشياء مختلفة يجمعها الطلاب في واحد: Secure Score وإدارة الوضع الأمني في Defender for Cloud وExposure Management الذي صار يعرض نتائج الاثنين الآخرين في مكان واحد، ففرق بينها مبكرا بمثال تعمل عليه.",
             },
             {
                 "id": "D3.T2",
@@ -221,7 +212,7 @@ DOMAINS = [
                     "Baselines per service model",
                     "IoT workloads and web workloads",
                     "Containers and container orchestration as separate requirements",
-                    "Azure AI services security",
+                    "Azure AI services security. Microsoft now calls these services Foundry Tools",
                 ],
                 "trap": "Containers and their orchestration are listed separately on purpose. Expect a question whose answer is in the orchestration layer and not in the image.",
                 "trapAr": "ذكرت الحاويات وإدارتها منفصلتين عن قصد، فتوقع سؤالا جوابه في طبقة إدارة الحاويات لا في صورة الحاوية.",
@@ -260,8 +251,8 @@ DOMAINS = [
                     "Purview for securing data inside Microsoft 365",
                     "Data security and compliance controls in Microsoft 365 Copilot",
                 ],
-                "trap": "The Copilot controls are new. Students assume that the labels they already have in Purview cover them, and stop there.",
-                "trapAr": "ضوابط Copilot جديدة، ويظن الطلاب أن التصنيف الموجود في Purview يغطيها فيقفون عنده.",
+                "trap": "Students assume that the labels they already have in Purview cover Copilot, and stop there. The objective asks you to evaluate the controls in Copilot itself.",
+                "trapAr": "يظن الطلاب أن التصنيف الموجود في Purview يغطي Copilot فيقفون عنده، والهدف يطلب تقييم الضوابط داخل Copilot نفسه.",
             },
             {
                 "id": "D4.T2",

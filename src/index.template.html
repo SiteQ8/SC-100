@@ -236,13 +236,13 @@ en:{
   title:"SC-100 | The Microsoft Cybersecurity Architect exam, objective by objective",
   h1:'What the <span class="nb">SC-100</span> exam asks',
   lede:"The 14 objectives of the Microsoft Cybersecurity Architect exam, what changed in them in 2026, where students go wrong and what to read next.",
-  asOf:"Skills measured as of", checked:"Compared with the study guide", pass:"Pass mark", guide:"The official study guide",
+  asOf:"Skills measured as of", checked:"Compared with the study guide", due:"Next revision", past_due:"Revised since, on", pass:"Pass mark", guide:"The official study guide",
   exam:"The four domains and their weight",
   weight:(a,b)=>a+" to "+b+"%<i> of the exam</i>",
   note:"If your material has a domain called <b>Design a Zero Trust strategy and architecture</b> worth 30 to 35%, it is older than this exam. That domain is gone, and Zero Trust is now part of the first one.",
   find:"Search the objectives", hint:"Ransomware, Purview, PIM",
   all:"All objectives", changed:"What changed", agenda:"Agenda",
-  changedNote:n=>n+" subjects entered the exam or grew in its two revisions of 2026, in July and in October. Start here if your material is older than that.",
+  changedNote:n=>n+" subjects entered the exam in 2026 or took a new name in it, so start here if your material is older. Windows LAPS, Purview Audit, the Mobile and ICS matrices of ATT&amp;CK, Security Exposure Management, Security Service Edge and the security of Azure AI services are not on this list, because the exam has named them since 2024.",
   of:(n,m)=>n+" of "+m+" covered", clear:"Clear", tick:"Covered: ",
   when:(d,s)=>"Day "+d+", session "+s,
   news:n=>n===1?"1 change in 2026":n+" changes in 2026",
@@ -262,13 +262,13 @@ ar:{
   title:"SC-100 | أهداف اختبار مهندس الأمن السيبراني من مايكروسوفت",
   h1:'ما الذي يسأل عنه اختبار <span class="nb">SC-100</span>',
   lede:"الأهداف الأربعة عشر في اختبار مهندس الأمن السيبراني من مايكروسوفت، وما تغير فيها عام 2026، وأين يخطئ الطلاب فيها، وما الذي تقرؤه بعدها.",
-  asOf:"تاريخ المهارات المقيسة", checked:"آخر مقارنة بدليل الدراسة", pass:"درجة النجاح", guide:"دليل الدراسة الرسمي",
+  asOf:"تاريخ المهارات المقيسة", checked:"آخر مقارنة بدليل الدراسة", due:"التنقيح القادم", past_due:"نقح بعدها في", pass:"درجة النجاح", guide:"دليل الدراسة الرسمي",
   exam:"المحاور الأربعة وأوزانها",
   weight:(a,b)=>"من "+a+" إلى "+b+"%<i> من الاختبار</i>",
   note:"إذا وجدت في مادتك محورا باسم <b dir=\"ltr\">Design a Zero Trust strategy and architecture</b> ووزنه بين 30 و35% فهي أقدم من هذا الاختبار، لأن هذا المحور ألغي وصار انعدام الثقة جزءا من المحور الأول، أما نقاط كل هدف فتبقى بالإنجليزية لأنها لغة الاختبار وأسماء المنتجات فيه.",
   find:"ابحث في الأهداف", hint:"الفدية، Purview، PIM",
   all:"كل الأهداف", changed:"ما تغير", agenda:"جدول الأيام",
-  changedNote:n=>n+" موضوعا دخلت الاختبار أو اتسعت في تنقيحي يوليو وأكتوبر من عام 2026، فابدأ بها إن كانت مادتك أقدم من ذلك.",
+  changedNote:n=>n+" موضوعات دخلت الاختبار في 2026 أو تغير اسمها فيه، فابدأ بها إن كانت مادتك أقدم، أما Windows LAPS وPurview Audit ومصفوفتا Mobile وICS في ATT&amp;CK وSecurity Exposure Management وSecurity Service Edge وأمن خدمات الذكاء الاصطناعي في Azure فليست في هذه القائمة لأن الاختبار يذكرها منذ 2024.",
   of:(n,m)=>"درست "+n+" من "+m, clear:"امسح العلامات", tick:"درسته: ",
   when:(d,s)=>"اليوم "+d+"، الجلسة "+s,
   news:n=>n===1?"تغيير واحد في 2026":n===2?"تغييران في 2026":n+" تغييرات في 2026",
@@ -330,7 +330,7 @@ function paint(){
   $("lang").lang=lang==="ar"?"en":"ar";
   $("q").placeholder=s.hint;
   $("q").setAttribute("aria-label",s.find);
-  $("facts").innerHTML="<dl>"+[[s.asOf,date(C.source.skills_measured_as_of)],[s.checked,date(C.source.checked)],[s.pass,C.source.pass_score]]
+  $("facts").innerHTML="<dl>"+[[s.asOf,date(C.source.skills_measured_as_of)],[s.checked,date(C.source.checked)],[C.source.next_revision>new Date().toISOString().slice(0,10)?s.due:s.past_due,date(C.source.next_revision)],[s.pass,C.source.pass_score]]
     .map(f=>"<div><dt>"+f[0]+"</dt><dd>"+f[1]+"</dd></div>").join("")+"</dl><p>"+say(C.source,"prerequisite").replace(/[A-Z]{2}-\d{3}/g,'<span class="nb">$&</span>')+'</p><a href="'+C.source.url+'" rel="noopener">'+s.guide+"</a>";
   $("exam").setAttribute("aria-label",s.exam);
   $("say").textContent=s.say(date(C.built));
@@ -442,7 +442,7 @@ if(location.hash.length>1)follow(decodeURIComponent(location.hash.slice(1)));
   <div class="sq-in">
     <img src="about/mark.svg" width="52" height="52" alt="">
     <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
-    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذا الموقع مادة دراسية مستقلة أعدها علي العنزي، ولا يمثل مايكروسوفت ولا يحوي أسئلة حقيقية من الاختبار، والأهداف فيه مكتوبة للتدريس وقد تغيرها مايكروسوفت دون إعلان، فاقرأ دليل الدراسة الرسمي قبل أن تحجز اختبارك.</span><span data-l="en" lang="en" dir="ltr">This is independent study material by Ali AlEnezi. It does not represent Microsoft and holds no real exam questions. The objectives are worded for teaching and Microsoft revises them without notice, so read the official study guide before you book the exam.</span></p>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">هذا الموقع مادة دراسية مستقلة أعدها علي العنزي، ولا يمثل مايكروسوفت ولا يحوي أسئلة حقيقية من الاختبار، والأهداف فيه مكتوبة للتدريس وتغيرها مايكروسوفت من وقت إلى آخر، فاقرأ دليل الدراسة الرسمي قبل أن تحجز اختبارك.</span><span data-l="en" lang="en" dir="ltr">This is independent study material by Ali AlEnezi. It does not represent Microsoft and holds no real exam questions. The objectives are worded for teaching and Microsoft revises them from time to time, so read the official study guide before you book the exam.</span></p>
     <div class="sq-go">
       <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
       <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
