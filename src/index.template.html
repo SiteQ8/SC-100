@@ -12,173 +12,192 @@
 <meta property="og:title" content="SC-100">
 <meta property="og:description" content="The 14 objectives of the Microsoft Cybersecurity Architect exam, what changed in 2026 and where students go wrong.">
 <meta property="og:url" content="https://siteq8.github.io/SC-100/">
-<meta property="og:image" content="https://siteq8.github.io/SC-100/about/share.jpg">
+<meta property="og:image" content="https://siteq8.github.io/SC-100/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face{font-family:Alexandria;font-weight:400;font-display:swap;src:url(about/fonts/alexandria-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Alexandria;font-weight:600;font-display:swap;src:url(about/fonts/alexandria-arabic-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Alexandria;font-weight:400;font-display:swap;src:url(about/fonts/alexandria-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
-@font-face{font-family:Alexandria;font-weight:600;font-display:swap;src:url(about/fonts/alexandria-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Almarai";font-style:normal;font-weight:400;font-display:swap;src:url("about/fonts/almarai-arabic-400-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Almarai";font-style:normal;font-weight:700;font-display:swap;src:url("about/fonts/almarai-arabic-700-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:400;font-display:swap;src:url("about/fonts/libre-franklin-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:600;font-display:swap;src:url("about/fonts/libre-franklin-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* The same white, blue and faces as the page about the site. Blue marks what is new or chosen. */
 :root{
-  --paper:#f5f8fc; --band:#0b2b4d; --band-line:#2a4a6c; --band-soft:#bfd1e4; --sky:#4cc2ff;
-  --ink:#12212f; --soft:#4b5f72; --line:#d5dfe9; --edge:#9fb2c4; --tint:#e6eef6;
-  --link:#0a5a9c; --mark:#c9ebff;
-  --font:Alexandria,system-ui,sans-serif;
-  --gap:clamp(18px,4vw,40px);
+  color-scheme:light;
+  --paper:#fff; --ink:#10161c; --soft:#47535f; --line:#d7dde3; --edge:#84919d; --fill:#f2f5f7; --accent:#1d5aa0; --mark:#d3e0ee;
+  --font:"Libre Franklin","Almarai",system-ui,sans-serif;
+  --gap:clamp(18px,4vw,56px);
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
-html{background:var(--paper);-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:400 1rem/1.6 var(--font);font-variant-numeric:tabular-nums}
+html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 1.0625rem/1.55 var(--font);font-variant-numeric:tabular-nums}
 [lang="ar"] body{line-height:1.8}
 h1,h2,h3,h4,p,ul,dl,dd{margin:0}
 ul{padding:0;list-style:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
-a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.28em}
-:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.26em;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
 .w{width:min(1240px,100% - 2*var(--gap));margin-inline:auto}
-
-.band{background:var(--band);color:#fff}
-.band :focus-visible{outline-color:var(--sky)}
-.top{display:flex;align-items:center;gap:8px 24px;min-height:76px;border-bottom:1px solid var(--band-line)}
-.top img{display:block;width:42px;height:42px;border-radius:9px;outline:1px solid var(--band-line)}
-.top b{flex:1;min-width:0;font-size:1.0625rem;font-weight:600}
-.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--band-soft);font-size:.9375rem;text-decoration:none;white-space:nowrap}
-.lnk:hover{color:#fff}
-.intro{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px 72px;align-items:end;padding-block:56px 48px}
-h1{font-size:clamp(2rem,1.3rem + 2.3vw,3.125rem);font-weight:600;line-height:1.18;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
-[lang="ar"] h1{letter-spacing:0;line-height:1.35}
 .nb{white-space:nowrap}
-.intro p{margin-top:16px;max-width:36em;color:var(--band-soft);font-size:1.0625rem;text-wrap:pretty}
-.facts{font-size:.9375rem}
-.facts div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding:9px 0;border-bottom:1px solid var(--band-line)}
-.facts dt{color:var(--band-soft)}
-.facts dd{font-weight:600}
-.facts p{margin-top:12px;font-size:.9375rem}
-.facts a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
 
-.exam{display:grid;gap:20px 24px;padding-bottom:44px}
-.exam a{display:grid;grid-template-rows:auto auto 1fr;gap:2px;color:#fff;text-decoration:none}
+.top{display:flex;align-items:center;gap:8px 26px;padding-block:18px 14px}
+.nm{flex:none;font-size:1.875rem;font-weight:600;line-height:1;letter-spacing:-.03em}
+h1{flex:1;min-width:0;font-size:1.125rem;font-weight:400;line-height:1.35;color:var(--soft);text-wrap:balance}
+[lang="ar"] h1{line-height:1.7}
+.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;text-decoration:none;white-space:nowrap}
+.lnk:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
+/* the state of the exam: which list of skills, when it was compared, when it changes next */
+.facts dl{display:grid;grid-template-columns:repeat(4,auto);border-block:1px solid var(--line)}
+.facts div{padding:12px 20px 11px}
+.facts div:first-child{padding-inline-start:0}
+.facts div+div{border-inline-start:1px solid var(--line)}
+.facts dt{font-size:.9375rem;color:var(--soft)}
+.facts dd{font-weight:600}
+.exam{display:grid;gap:18px 22px;padding-block:26px 28px}
+.exam a{display:grid;grid-template-rows:auto auto 1fr;gap:1px;text-decoration:none}
 .exam span{display:flex;gap:3px;margin-bottom:10px}
 .wt i,.exam small i{font-style:normal}
-.exam span i{flex:1;height:10px;background:#31557b}
-.exam span i.on{background:var(--sky)}
-.exam b{font-size:.9375rem;font-weight:600;line-height:1.5}
-[lang="ar"] .exam b{line-height:1.7}
-.exam small{color:var(--band-soft);font-size:.9375rem}
-.exam a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.exam span i{flex:1;height:7px;background:var(--line)}
+.exam span i.on{background:var(--accent)}
+.exam b{font-size:1rem;font-weight:600;line-height:1.4}
+[lang="ar"] .exam b{line-height:1.65}
+.exam small{color:var(--soft);font-size:.9375rem}
+.exam a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
 
-.tools{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--edge)}
-.tools .w{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;padding-block:14px}
-.find{display:flex;align-items:center;gap:10px;flex:1 1 260px;max-width:400px;height:48px;padding-inline:14px;border:1px solid var(--edge);border-radius:6px;background:#fff}
-.find:focus-within{border-color:var(--link);outline:1px solid var(--link)}
+.tools{position:sticky;top:0;z-index:5;background:var(--paper);border-block:1px solid var(--line)}
+.tools .w{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;padding-block:12px}
+.find{display:flex;align-items:center;gap:10px;flex:1 1 260px;max-width:400px;height:46px;padding-inline:14px;border:1px solid var(--edge);background:var(--paper)}
+.find:focus-within{outline:2px solid var(--accent);outline-offset:1px}
 .find svg{flex:none;color:var(--soft)}
 .find input{flex:1;min-width:0;height:100%;border:0;background:none}
 .find input:focus{outline:none}
 .find input::placeholder{color:var(--soft);opacity:1}
-.views{display:flex;flex-wrap:wrap;gap:0 24px}
-.views button{min-height:48px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);font-size:.9375rem;white-space:nowrap}
-.views button:hover{color:var(--ink)}
-.views button[aria-pressed="true"]{border-color:var(--link);color:var(--ink);font-weight:600}
-.done{display:flex;gap:14px;align-items:center;min-height:44px;margin-inline-start:auto;color:var(--soft);font-size:.9375rem;white-space:nowrap}
-.done button{min-height:44px;padding:0;border:0;background:none;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.views{display:flex;flex-wrap:wrap;gap:0 26px}
+.views button{min-height:46px;padding:2px 0 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--soft);white-space:nowrap}
+.views button:hover{border-color:var(--edge);color:var(--ink)}
+.views button[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);font-weight:600}
+.done{display:flex;gap:14px;align-items:center;min-height:44px;margin-inline-start:auto;white-space:nowrap}
+.done button{min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
 
-.note{max-width:62em;padding-top:32px;color:var(--soft)}
-.note b{color:var(--ink);font-weight:600}
-main{padding-bottom:80px}
-.dom{display:grid;grid-template-columns:minmax(0,17.500rem) minmax(0,1fr);gap:20px 64px;align-items:start;padding-top:56px;scroll-margin-top:40px}
-.dom>div:first-child{position:sticky;top:104px}
-.dom h2{font-size:1.375rem;font-weight:600;line-height:1.4;text-wrap:balance}
-[lang="ar"] .dom h2{line-height:1.6}
-.dom .wt{margin-top:6px;color:var(--link);font-weight:600}
-.dom .say{margin-top:12px;color:var(--soft);font-size:.9375rem}
+.note{max-width:58em;padding-top:30px;text-wrap:pretty}
+.note+.note{padding-top:12px}
+.note b{font-weight:600}
+main{padding-bottom:88px}
+.dom{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:20px 64px;align-items:start;padding-top:58px;scroll-margin-top:40px}
+.dom>div:first-child{position:sticky;top:100px}
+.dom h2{font-size:1.4375rem;font-weight:600;line-height:1.26;letter-spacing:-.015em;text-wrap:balance}
+[lang="ar"] .dom h2{line-height:1.55;letter-spacing:0}
+.dom .wt{margin-top:8px;font-weight:600}
+.dom .say{margin-top:10px;color:var(--soft);text-wrap:pretty}
 
-.topic{border-bottom:1px solid var(--line);scroll-margin-top:96px}
-.topic:first-child{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start}
+.topic{border-bottom:1px solid var(--line);scroll-margin-top:92px}
+.topic:first-child{border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start}
 .tick{display:grid;place-items:center start;height:60px;cursor:pointer}
-.tick input{width:22px;height:22px;margin:0;accent-color:var(--link);cursor:pointer}
-.row h3{font-size:1.0625rem;font-weight:600;line-height:1.5}
-[lang="ar"] .row h3{line-height:1.7}
-.head{display:grid;grid-template-columns:minmax(0,1fr) 9.500rem 10.500rem 20px;gap:4px 20px;align-items:baseline;width:100%;min-height:60px;padding:16px 0;border:0;background:none;text-align:start;font-weight:600}
-.head:hover>span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
-.head small{font-size:.875rem;font-weight:400;color:var(--soft)}
-.head small.new{color:var(--link);font-weight:600}
+.tick input{width:22px;height:22px;margin:0;accent-color:var(--accent);cursor:pointer}
+.row h3{font-size:1.125rem;font-weight:600;line-height:1.4;letter-spacing:-.005em}
+[lang="ar"] .row h3{line-height:1.65;letter-spacing:0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 9.500rem 10.500rem 24px;gap:4px 20px;align-items:baseline;width:100%;min-height:60px;padding:17px 0 15px;border:0;background:none;text-align:start;font-weight:600;letter-spacing:inherit}
+.head:focus-visible{position:relative;z-index:1}
+.head:hover>span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
+.head small{font-size:.9375rem;font-weight:400;letter-spacing:0;color:var(--soft)}
+.head small.new{color:var(--accent);font-weight:600}
 .head svg{align-self:start;margin-top:3px;color:var(--soft);transition:transform .16s ease-out}
 .head[aria-expanded="true"] svg{transform:rotate(180deg)}
-.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;padding:6px 0 36px 44px}
-[dir="rtl"] .open{padding:6px 44px 36px 0}
-h4{margin-bottom:8px;font-size:.9375rem;font-weight:600;color:var(--link)}
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;padding:0 0 40px 48px}
+[dir="rtl"] .open{padding:0 48px 40px 0}
+/* where students go wrong comes before everything else in an objective */
+.trap{grid-column:1/-1;padding:18px 22px 20px;background:var(--fill)}
+.trap h4{margin-bottom:6px;color:var(--accent)}
+.trap p{max-width:46em;font-size:1.125rem;line-height:1.6;text-wrap:pretty}
+[lang="ar"] .trap p{line-height:1.85}
+h4{margin-bottom:8px;font-size:1.0625rem;font-weight:600}
 .open>div>*+h4{margin-top:26px}
 .pts li{position:relative;padding-block:5px;padding-inline-start:18px}
-.pts li::before{content:"";position:absolute;inset-inline-start:0;top:1.050em;width:8px;height:2px;background:var(--edge)}
+.pts li::before{content:"";position:absolute;inset-inline-start:0;top:1.05em;width:8px;height:1.5px;background:var(--edge)}
 .ch+.ch{margin-top:12px}
 .ch b{font-weight:600}
-.ch p{color:var(--soft);font-size:.9375rem}
 .reads li{border-bottom:1px solid var(--line)}
 .reads li:last-child{border-bottom:0}
-.reads a{display:flex;align-items:center;min-height:44px;padding-block:6px;width:fit-content}
+.reads a{display:block;width:fit-content;padding-block:9px}
 mark{background:var(--mark);color:inherit}
 
 .diff{padding:18px 0 20px;border-bottom:1px solid var(--line)}
-.diff:first-child{border-top:1px solid var(--line)}
-.diff h3{font-size:1.0625rem;font-weight:600}
+.diff:first-child{border-top:1.5px solid var(--ink)}
+.diff h3{font-size:1.125rem;font-weight:600}
 .diff p{max-width:44em;margin-top:4px}
-.diff p+p{margin-top:8px;font-size:.9375rem;color:var(--soft)}
+.diff p+p{margin-top:8px;color:var(--soft)}
+.diff p+p a{color:var(--ink)}
 .diff a{padding-block:8px}
 
-.past{display:grid;grid-template-columns:minmax(0,17.500rem) minmax(0,1fr);gap:8px 64px;padding-block:40px 0}
-.past h2{font-size:1.375rem;font-weight:600;line-height:1.4}
-.past p{color:var(--soft);max-width:44em}
+.past{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:8px 64px;padding-block:40px 0}
+.past h2{font-size:1.4375rem;font-weight:600;line-height:1.35;letter-spacing:-.015em}
+[lang="ar"] .past h2{letter-spacing:0}
+.past p{max-width:44em}
 .past p+p{margin-top:8px}
-.past p b{color:var(--ink);font-weight:600}
-.past button{min-height:44px;padding:0;border:0;background:none;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
-.slot{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:4px 24px;padding:18px 0 20px;border-bottom:1px solid var(--line)}
-.slot:first-child{border-top:1px solid var(--line)}
+.past p b{font-weight:600}
+.past button{min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.26em}
+.slot{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:4px 24px;padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.slot:first-child{border-top:1.5px solid var(--ink)}
 .slot time{color:var(--soft);line-height:1.7;white-space:nowrap}
-.slot h3{font-size:1.0625rem;font-weight:600;line-height:1.6}
-.slot p{max-width:44em;margin-top:4px;color:var(--soft)}
-.none{padding:56px 0;color:var(--soft)}
+.slot h3{font-size:1.125rem;font-weight:600;line-height:1.5}
+.slot p{max-width:44em;margin-top:4px}
+.none{padding:56px 0}
+/* Almarai has a regular and a bold weight, and nothing between them */
+[lang="ar"] :is(.facts dd,.exam b,.views button[aria-pressed="true"],.note b,.dom h2,.dom .wt,.row h3,.head,.head small.new,h4,.ch b,.diff h3,.past h2,.past p b,.slot h3){font-weight:700}
+[lang="ar"] .head small:not(.new){font-weight:400}
 
-.foot{background:var(--tint);border-top:1px solid var(--line);font-size:.9375rem;color:var(--soft)}
-.foot .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 72px;align-items:start;padding-block:36px 44px}
-.foot p{max-width:46em}
+.foot{border-top:1px solid var(--line);font-size:1rem;color:var(--soft)}
+.foot a{color:var(--ink)}
+.foot .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 72px;align-items:start;padding-block:32px 40px}
+.foot p{max-width:48em}
 .foot nav{display:grid;justify-items:start}
 .foot nav a{display:inline-flex;align-items:center;min-height:36px}
 
 @media(min-width:861px){.exam{grid-template-columns:var(--cols)}}
 @media(max-width:1080px){
-  .intro{grid-template-columns:minmax(0,1fr);padding-block:40px 36px}
   .dom,.past{grid-template-columns:minmax(0,1fr);gap:20px}
   .dom>div:first-child{position:static}
   .past{gap:8px}
   .tools{position:static}
 }
 @media(max-width:860px){
+  .top{flex-wrap:wrap}
+  .nm{margin-inline-end:auto}
+  h1{order:9;flex:1 0 100%}
+  .facts dl{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(3){padding-inline-start:0;border-inline-start:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
   .exam a{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;gap:0 16px}
   .exam span{grid-column:1/-1;margin-bottom:8px}
   .exam small{order:1}
   .exam small i{display:none}
-  .head{grid-template-columns:minmax(0,1fr) 20px;gap:4px 16px}
+  .head{grid-template-columns:minmax(0,1fr) 24px;gap:4px 16px}
   .head svg{grid-column:2;grid-row:1}
   .head small{grid-column:1}
+  .head small:empty{display:none}
   .open{grid-template-columns:minmax(0,1fr);padding-inline:0!important}
   .slot{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
-  .top{gap:8px 16px;min-height:68px}
+  .top{gap:6px 16px}
+  .facts div{padding:9px 12px}
   .find{flex-basis:100%;max-width:none}
   .views{width:100%;justify-content:space-between;gap:0 12px}
   .done{margin-inline-start:0}
+  .trap{padding:16px 16px 18px}
+  .trap p{font-size:1.0625rem}
   .foot .w{grid-template-columns:minmax(0,1fr)}
 }
 @media print{
-  .tools,.lnk,.exam,.tick,.head svg{display:none}
-  .band{background:none;color:#000}
-  .band *{color:#000!important}
-  .open[hidden]{display:grid!important}
+  .tools,.lnk,.exam,.tick,.head svg,.foot nav{display:none}
+  .row{display:block}
+  .head{min-height:0;padding:12px 0 6px}
+  .open,.open[hidden]{display:grid!important;padding:0 0 24px!important}
+  .trap{padding:0;background:none}
+  .topic,.slot,.diff{break-inside:avoid}
   .dom>div:first-child{position:static}
 }
 @media(prefers-reduced-motion:reduce){.head svg{transition:none}}
@@ -186,23 +205,17 @@ mark{background:var(--mark);color:inherit}
 <link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
-<header class="band"><div class="w">
+<header class="w">
   <div class="top">
-    <img src="about/mark.svg" width="42" height="42" alt="">
-    <b>SC-100</b>
-    <a class="lnk sq-l" href="about/"><span data-l="ar" lang="ar">عن الموقع</span><span data-l="en" lang="en">About</span></a>
+    <p class="nm">SC-100</p>
+    <h1 data-t="h1">What the exam asks, and where students go wrong</h1>
+    <a class="lnk sq-l" href="about/"><span data-l="ar" lang="ar">كيف يعمل</span><span data-l="en" lang="en">How it works</span></a>
     <button type="button" class="lnk sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
     <button type="button" class="lnk" id="lang" lang="ar">العربية</button>
   </div>
-  <div class="intro">
-    <div>
-      <h1 data-t="h1">What the <span class="nb">SC-100</span> exam asks</h1>
-      <p data-t="lede">The 14 objectives of the Microsoft Cybersecurity Architect exam, what changed in them in 2026, where students go wrong and what to read next.</p>
-    </div>
-    <div class="facts" id="facts"></div>
-  </div>
+  <div class="facts" id="facts"></div>
   <nav class="exam" id="exam"></nav>
-</div></header>
+</header>
 
 <div class="tools"><div class="w">
   <label class="find" for="q">
@@ -215,6 +228,7 @@ mark{background:var(--mark);color:inherit}
 
 <main><div class="w">
   <p class="note" id="note"></p>
+  <p class="note" id="need"></p>
   <div id="out"></div>
   <noscript><p class="none">This page needs JavaScript. The same objectives are in data/objectives.py in the repository.</p></noscript>
 </div></main>
@@ -222,7 +236,7 @@ mark{background:var(--mark);color:inherit}
 <footer class="foot"><div class="w">
   <p id="say"></p>
   <nav>
-    <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن الموقع</span><span data-l="en" lang="en">About</span></a>
+    <a class="sq-l" href="about/"><span data-l="ar" lang="ar">كيف يعمل</span><span data-l="en" lang="en">How it works</span></a>
     <a id="guide" rel="noopener"></a>
     <a id="src" href="https://github.com/SiteQ8/SC-100"></a>
   </nav>
@@ -234,8 +248,7 @@ const C = /*__COURSE__*/null;
 const T = {
 en:{
   title:"SC-100 | The Microsoft Cybersecurity Architect exam, objective by objective",
-  h1:'What the <span class="nb">SC-100</span> exam asks',
-  lede:"The 14 objectives of the Microsoft Cybersecurity Architect exam, what changed in them in 2026, where students go wrong and what to read next.",
+  h1:"What the exam asks, and where students go wrong",
   asOf:"Skills measured as of", checked:"Compared with the study guide", due:"Next revision", past_due:"Revised since, on", pass:"Pass mark", guide:"The official study guide",
   exam:"The four domains and their weight",
   weight:(a,b)=>a+" to "+b+"%<i> of the exam</i>",
@@ -260,8 +273,7 @@ en:{
 },
 ar:{
   title:"SC-100 | أهداف اختبار مهندس الأمن السيبراني من مايكروسوفت",
-  h1:'ما الذي يسأل عنه اختبار <span class="nb">SC-100</span>',
-  lede:"الأهداف الأربعة عشر في اختبار مهندس الأمن السيبراني من مايكروسوفت، وما تغير فيها عام 2026، وأين يخطئ الطلاب فيها، وما الذي تقرؤه بعدها.",
+  h1:"ما الذي يسأل عنه الاختبار وأين يخطئ الطلاب",
   asOf:"المهارات المطلوبة بتاريخ", checked:"آخر مقارنة بدليل الدراسة", due:"التنقيح القادم", past_due:"نقح بعد ذلك في", pass:"درجة النجاح", guide:"دليل الدراسة الرسمي",
   exam:"المحاور الأربعة وأوزانها",
   weight:(a,b)=>"من "+a+" إلى "+b+"%<i> من الاختبار</i>",
@@ -331,7 +343,8 @@ function paint(){
   $("q").placeholder=s.hint;
   $("q").setAttribute("aria-label",s.find);
   $("facts").innerHTML="<dl>"+[[s.asOf,date(C.source.skills_measured_as_of)],[s.checked,date(C.source.checked)],[C.source.next_revision>new Date().toISOString().slice(0,10)?s.due:s.past_due,date(C.source.next_revision)],[s.pass,C.source.pass_score]]
-    .map(f=>"<div><dt>"+f[0]+"</dt><dd>"+f[1]+"</dd></div>").join("")+"</dl><p>"+say(C.source,"prerequisite").replace(/[A-Z]{2}-\d{3}/g,'<span class="nb">$&</span>')+'</p><a href="'+C.source.url+'" rel="noopener">'+s.guide+"</a>";
+    .map(f=>"<div><dt>"+f[0]+"</dt><dd>"+f[1]+"</dd></div>").join("")+"</dl>";
+  $("need").innerHTML=say(C.source,"prerequisite").replace(/[A-Z]{2}-\d{3}/g,'<span class="nb">$&</span>')+' <a href="'+C.source.url+'" rel="noopener">'+s.guide+"</a>";
   $("exam").setAttribute("aria-label",s.exam);
   $("say").textContent=s.say(date(C.built));
   $("guide").textContent=s.guide;$("guide").href=C.source.url;
@@ -353,6 +366,7 @@ function render(){
   const s=t(), q=term();
   $("views").innerHTML=["all","changed","agenda"].map(v=>'<button type="button" data-view="'+v+'" aria-pressed="'+(v===view)+'">'+s[v]+"</button>").join("");
   $("note").hidden=!!q||view==="agenda";
+  $("need").hidden=!!q||view!=="all";
   $("note").innerHTML=view==="changed"?s.changedNote(C.new_in_2026.length):s.note;
   $("out").innerHTML=(view==="agenda"?agenda():view==="changed"?changes(q):objectives(q))||'<p class="none">'+s.none+"</p>";
 }
@@ -374,9 +388,8 @@ function topic(x,q){
     '<h3><button type="button" class="head" data-open="'+x.id+'" aria-expanded="'+on+'"><span>'+hit(pick(x,"title"),q)+"</span>"+
       "<small>"+x.taught.map(w=>s.when(w.day,w.slot)).join("<br>")+"</small>"+
       '<small class="new">'+(x.changed.length?s.news(x.changed.length):"")+"</small>"+CHEV+"</button></h3></div>"+
-    '<div class="open"'+(on?"":" hidden")+"><div><h4>"+s.teach+'</h4><ul class="pts" lang="en" dir="ltr">'+x.teach.map(p=>"<li>"+hit(p,q)+"</li>").join("")+"</ul></div><div>"+
+    '<div class="open"'+(on?"":" hidden")+'><div class="trap"><h4>'+s.trap+"</h4><p>"+hit(pick(x,"trap"),q)+"</p></div><div><h4>"+s.teach+'</h4><ul class="pts" lang="en" dir="ltr">'+x.teach.map(p=>"<li>"+hit(p,q)+"</li>").join("")+"</ul></div><div>"+
       (x.changed.length?"<h4>"+s.since26+"</h4>"+x.changed.map(c=>'<div class="ch"><b>'+hit(pick(c,"label"),q)+"</b><p>"+hit(pick(c,"why"),q)+"</p></div>").join(""):"")+
-      "<h4>"+s.trap+"</h4><p>"+hit(pick(x,"trap"),q)+"</p>"+
       (reads.length?"<h4>"+s.read+'</h4><ul class="reads" lang="en" dir="ltr">'+reads.map(r=>'<li><a href="'+esc(r.url)+'" rel="noopener">'+hit(r.title,q)+"</a></li>").join("")+"</ul>":"")+
     "</div></div></article>";
 }
