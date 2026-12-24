@@ -18,7 +18,7 @@
     "prerequisite": "The Expert credential also needs an active SC-200, SC-300 or SC-500 certification. AZ-500, which older material names, was retired on 31 August 2026.",
     "prerequisiteAr": "تلزم لشهادة الخبير أيضا شهادة سارية من SC-200 أو SC-300 أو SC-500، أما AZ-500 التي تذكرها المواد الأقدم فقد أوقفتها مايكروسوفت في 31 أغسطس 2026."
   },
-  "built": "2026-12-23",
+  "built": "2026-12-24",
   "cohorts": [
     {
       "label": "September 2026",
